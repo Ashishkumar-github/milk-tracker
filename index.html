@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="IzPof2McxI-u5ZvLRgYk6sucjx2uW7qi-5ecKyI98vY" />
 <title>Milk Ledger — Daily Consumption Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -95,15 +96,16 @@
   .cover-tab h1{
     font-family:'Special Elite', monospace;
     font-size: 1.6rem;
-    margin: 0 0 4px;
+    margin: 34px 0 4px;
     letter-spacing: 0.5px;
+    text-align:center;
   }
   .cover-tab .subtitle{
     margin:0;
     font-size: 0.85rem;
     opacity: 0.9;
     font-weight:500;
-    padding-right: 44px;
+    text-align:center;
   }
 
   .theme-toggle{
@@ -123,6 +125,23 @@
   }
   .theme-toggle:hover{ background: rgba(255,255,255,0.28); }
   .theme-toggle:active{ transform: scale(0.9); }
+
+  .lang-toggle{
+    position:absolute;
+    top:16px; left:16px;
+    height:30px;
+    padding: 0 12px;
+    border-radius:16px;
+    border:1.5px solid var(--on-brass);
+    background: rgba(255,255,255,0.15);
+    color: var(--on-brass);
+    font-size:0.75rem;
+    font-weight:700;
+    cursor:pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .lang-toggle:hover{ background: rgba(255,255,255,0.28); }
+  .lang-toggle:active{ transform: scale(0.94); }
 
   .account-details{
     display:flex;
@@ -406,6 +425,73 @@
   .paid-toggle input{ width:16px; height:16px; accent-color: var(--paid-green); cursor:pointer; }
   .paid-toggle.is-paid{ color: var(--paid-green); }
 
+  .our-apps{
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .our-apps .section-label{
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color: var(--ink-soft);
+    font-weight:700;
+    margin: 0 0 10px;
+  }
+  .app-link{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding: 12px 14px;
+    background: var(--cream-white);
+    border: 1px solid var(--rule);
+    border-radius:8px;
+    text-decoration:none;
+    color: var(--ink);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .app-link:hover{ border-color: var(--brass); transform: translateY(-1px); }
+  .app-link .app-name{
+    font-family:'Special Elite', monospace;
+    font-size: 0.95rem;
+  }
+  .app-link .app-tag{
+    display:block;
+    font-family:'Inter', sans-serif;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    font-weight:500;
+    margin-top:2px;
+  }
+  .app-link .arrow{
+    font-size:1.1rem;
+    color: var(--brass);
+    flex-shrink:0;
+  }
+
+  .contact-us-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .contact-us-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top: 14px;
+    padding: 7px 14px;
+    border-radius:16px;
+    border: 1.5px solid var(--brass);
+    background: transparent;
+    color: var(--brass-dark);
+    font-family:'Inter', sans-serif;
+    font-size:0.78rem;
+    font-weight:700;
+    text-decoration:none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .contact-us-link:hover{ background: var(--brass); color: var(--on-brass); }
+
   .save-note{
     position:fixed;
     bottom:18px; left:50%;
@@ -446,9 +532,9 @@
     body{ padding: 16px 8px 50px; }
     .ledger-page{ padding: 0 10px 18px; border-radius:0; }
     .cover-tab{ margin:0 -10px; padding:16px 16px 14px; }
-    .cover-tab h1{ font-size:1.3rem; }
+    .cover-tab h1{ font-size:1.3rem; margin-top: 30px; }
     .theme-toggle{ width:30px; height:30px; top:12px; right:12px; font-size:0.9rem; }
-    .cover-tab .subtitle{ padding-right:38px; }
+    .lang-toggle{ height:26px; padding:0 9px; top:12px; left:12px; font-size:0.68rem; }
     .account-details{ gap:10px; }
     .account-details label{ flex:1 1 100%; }
     .legend{ font-size:0.64rem; gap:8px; }
@@ -523,23 +609,24 @@
 
 <div class="ledger-page">
   <div class="cover-tab">
+    <button type="button" id="langToggle" class="lang-toggle" aria-label="Switch language"></button>
     <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme"></button>
-    <h1>🥛 Milk Ledger</h1>
-    <p class="subtitle">Days count themselves — just mark when milk was skipped</p>
+    <h1 data-i18n="title">🥛 Milk Ledger</h1>
+    <p class="subtitle" data-i18n="subtitle">Days count themselves — just mark when milk was skipped</p>
   </div>
 
   <div class="account-details">
-    <label>Milkman
-      <input id="milkmanName" type="text" placeholder="e.g. Ramesh Bhaiya">
+    <label><span data-i18n="milkman">Milkman</span>
+      <input id="milkmanName" type="text" data-i18n-placeholder="milkmanPlaceholder" placeholder="e.g. Ramesh Bhaiya">
     </label>
-    <label>Default litres/day
+    <label><span data-i18n="defaultLitresLabel">Default litres/day</span>
       <input id="defaultLitres" type="number" step="0.5" min="0" placeholder="0.5">
     </label>
-    <label>Rate per litre (₹)
+    <label><span data-i18n="rateLabel">Rate per litre (₹)</span>
       <input id="ratePerLitre" type="number" step="0.5" min="0" placeholder="60">
     </label>
   </div>
-  <p class="default-hint">Every day assumes the default amount automatically. Tap a day to mark "No milk," or use the ✎ icon to set a one-off amount.</p>
+  <p class="default-hint" data-i18n="hint">Every day assumes the default amount automatically. Tap a day to mark "No milk," or use the ✎ icon to set a one-off amount.</p>
 
   <div class="month-nav">
     <button id="prevMonth" aria-label="Previous month">◀</button>
@@ -548,37 +635,50 @@
   </div>
 
   <div class="legend">
-    <span><i class="i-default"></i> Default</span>
-    <span><i class="i-skip"></i> No milk</span>
-    <span><i class="i-custom"></i> Custom amount</span>
+    <span><i class="i-default"></i> <span data-i18n="legendDefault">Default</span></span>
+    <span><i class="i-skip"></i> <span data-i18n="legendSkip">No milk</span></span>
+    <span><i class="i-custom"></i> <span data-i18n="legendCustom">Custom amount</span></span>
   </div>
 
-  <div class="weekday-row">
-    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-  </div>
+  <div class="weekday-row" id="weekdayRow"></div>
 
   <div class="calendar-grid" id="calendarGrid"></div>
 
   <div class="totals-bar">
     <div class="total-item">
-      <span class="label">Counted so far</span>
+      <span class="label" id="daysCountedLabel" data-i18n="countedSoFar">Counted so far</span>
       <span class="value" id="daysCounted">0 / 0</span>
     </div>
     <div class="total-item">
-      <span class="label">No-milk days</span>
+      <span class="label" data-i18n="noMilkDaysLabel">No-milk days</span>
       <span class="value" id="skipCount">0</span>
     </div>
     <div class="total-item">
-      <span class="label">Total litres</span>
+      <span class="label" data-i18n="totalLitresLabel">Total litres</span>
       <span class="value" id="totalLitres">0.0 L</span>
     </div>
     <div class="total-item grand">
-      <span class="label">Amount payable</span>
+      <span class="label" id="totalAmountLabel" data-i18n="amountPayable">Amount payable</span>
       <span class="value" id="totalAmount">₹0</span>
     </div>
     <label class="paid-toggle" id="paidToggleLabel">
-      <input type="checkbox" id="paidCheckbox"> Marked paid
+      <input type="checkbox" id="paidCheckbox"> <span data-i18n="markedPaid">Marked paid</span>
     </label>
+  </div>
+
+  <div class="our-apps">
+    <p class="section-label" data-i18n="ourApps">Our Apps</p>
+    <a class="app-link" href="https://hinducalendar2026.netlify.app" target="_blank" rel="noopener noreferrer">
+      <span>
+        <span class="app-name" data-i18n="hinduCalName">🪔 Hindu Calendar 2026</span>
+        <span class="app-tag" data-i18n="hinduCalTag">Festivals, Ekadashi &amp; Panchang for the year</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="contact-us-wrap">
+    <a class="contact-us-link" href="mailto:k.mrashish28ak@gmail.com?subject=Feedback" data-i18n="contactUs">✉️ Contact Us</a>
   </div>
 </div>
 
@@ -588,7 +688,6 @@
 (function(){
   const CURRENCY = '₹';
   const BOTTLE_MAX = 2; // litres at which the bottle visually reads "full"
-  const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
   const today = new Date();
   let viewYear = today.getFullYear();
@@ -644,7 +743,99 @@
     };
   }
 
-  const WEEKDAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const STRINGS = {
+    en: {
+      title: "🥛 Milk Ledger",
+      subtitle: "Days count themselves — just mark when milk was skipped",
+      milkman: "Milkman",
+      milkmanPlaceholder: "e.g. Ramesh Bhaiya",
+      defaultLitresLabel: "Default litres/day",
+      rateLabel: "Rate per litre (₹)",
+      hint: 'Every day assumes the default amount automatically. Tap a day to mark "No milk," or use the ✎ icon to set a one-off amount.',
+      legendDefault: "Default",
+      legendSkip: "No milk",
+      legendCustom: "Custom amount",
+      weekdays: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+      months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+      countedSoFar: "Counted so far",
+      projectedDaysLabel: "Projected days",
+      noMilkDaysLabel: "No-milk days",
+      totalLitresLabel: "Total litres",
+      amountPayable: "Amount payable",
+      projectedAmountLabel: "Projected amount",
+      markedPaid: "Marked paid",
+      saved: "Saved",
+      saveError: "Could not save — tap to retry",
+      noMilkStatus: "No milk",
+      litresUnit: "L",
+      editHint: "litres, Enter to save",
+      ourApps: "Our Apps",
+      hinduCalName: "🪔 Hindu Calendar 2026",
+      hinduCalTag: "Festivals, Ekadashi & Panchang for the year",
+      langButton: "हिंदी",
+      contactUs: "✉️ Contact Us"
+    },
+    hi: {
+      title: "🥛 दूध का हिसाब",
+      subtitle: "हर दिन अपने आप गिना जाता है — बस बताएं जब दूध नहीं आया",
+      milkman: "दूधवाला",
+      milkmanPlaceholder: "जैसे रमेश भैया",
+      defaultLitresLabel: "प्रतिदिन डिफ़ॉल्ट लीटर",
+      rateLabel: "प्रति लीटर दर (₹)",
+      hint: 'हर दिन अपने आप डिफ़ॉल्ट मात्रा मान ली जाती है। अगर दूध नहीं आया तो उस दिन को टैप करें, या ✎ आइकन से उस दिन की अलग मात्रा तय करें।',
+      legendDefault: "डिफ़ॉल्ट",
+      legendSkip: "दूध नहीं",
+      legendCustom: "कस्टम मात्रा",
+      weekdays: ["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],
+      months: ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
+      countedSoFar: "अब तक गिने गए",
+      projectedDaysLabel: "अनुमानित दिन",
+      noMilkDaysLabel: "दूध न आने वाले दिन",
+      totalLitresLabel: "कुल लीटर",
+      amountPayable: "देय राशि",
+      projectedAmountLabel: "अनुमानित राशि",
+      markedPaid: "भुगतान हो गया",
+      saved: "सेव हो गया",
+      saveError: "सेव नहीं हुआ — फिर कोशिश करें",
+      noMilkStatus: "दूध नहीं",
+      litresUnit: "ली",
+      editHint: "लीटर, Enter दबाएं",
+      ourApps: "हमारे ऐप्स",
+      hinduCalName: "🪔 हिंदू कैलेंडर 2026",
+      hinduCalTag: "त्योहार, एकादशी और पंचांग",
+      langButton: "EN",
+      contactUs: "✉️ संपर्क करें"
+    }
+  };
+
+  function t(key){
+    const lang = settings.lang || 'en';
+    return (STRINGS[lang] && STRINGS[lang][key] !== undefined) ? STRINGS[lang][key] : STRINGS.en[key];
+  }
+
+  function applyLanguage(){
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+    });
+    document.documentElement.lang = (settings.lang === 'hi') ? 'hi' : 'en';
+
+    const weekdayRow = document.getElementById('weekdayRow');
+    weekdayRow.innerHTML = t('weekdays').map(w => `<div>${w}</div>`).join('');
+
+    langToggleBtn.textContent = t('langButton');
+    langToggleBtn.title = (settings.lang === 'hi') ? 'Switch to English' : 'हिंदी में बदलें';
+  }
+
+  const langToggleBtn = document.getElementById('langToggle');
+  langToggleBtn.addEventListener('click', () => {
+    settings.lang = (settings.lang === 'hi') ? 'en' : 'hi';
+    applyLanguage();
+    if (typeof renderCalendar === 'function') renderCalendar();
+    saveSettings();
+  });
   const themeToggleBtn = document.getElementById('themeToggle');
 
   // Theme has three modes: 'auto' (follows device clock, dark 7pm–6am),
@@ -692,7 +883,7 @@
 
   function flashSaved(){
     saveNote.classList.remove('error');
-    saveNote.textContent = 'Saved';
+    saveNote.textContent = t('saved');
     saveNote.onclick = null;
     saveNote.classList.add('show');
     clearTimeout(flashSaved._t);
@@ -701,7 +892,7 @@
 
   function flashError(retryFn){
     clearTimeout(flashSaved._t);
-    saveNote.textContent = 'Could not save — tap to retry';
+    saveNote.textContent = t('saveError');
     saveNote.classList.add('show', 'error');
     saveNote.onclick = () => { saveNote.classList.remove('show'); retryFn(); };
   }
@@ -726,14 +917,16 @@
         rate: parsed.rate ?? 60,
         milkmanName: parsed.milkmanName ?? '',
         defaultLitres: parsed.defaultLitres ?? 0.5,
-        themeMode: parsed.themeMode ?? 'auto'
+        themeMode: parsed.themeMode ?? 'auto',
+        lang: parsed.lang ?? 'en'
       };
     }catch(e){
-      settings = { rate:60, milkmanName:'', defaultLitres:0.5, themeMode:'auto' };
+      settings = { rate:60, milkmanName:'', defaultLitres:0.5, themeMode:'auto', lang:'en' };
     }
     milkmanInput.value = settings.milkmanName || '';
     rateInput.value = settings.rate;
     defaultLitresInput.value = settings.defaultLitres;
+    applyLanguage();
     applyTheme();
   }
 
@@ -834,11 +1027,11 @@
     const daysLabel = document.querySelector('#daysCounted').previousElementSibling;
     const amountLabel = document.querySelector('#totalAmount').previousElementSibling;
     if (isFutureMonthView()){
-      daysLabel.textContent = 'Projected days';
-      amountLabel.textContent = 'Projected amount';
+      daysLabel.textContent = t('projectedDaysLabel');
+      amountLabel.textContent = t('projectedAmountLabel');
     } else {
-      daysLabel.textContent = 'Counted so far';
-      amountLabel.textContent = 'Amount payable';
+      daysLabel.textContent = t('countedSoFar');
+      amountLabel.textContent = t('amountPayable');
     }
 
     paidCheckbox.checked = !!monthData.paid;
@@ -864,9 +1057,9 @@
     const pct = Math.min(1, litres / BOTTLE_MAX) * 100;
     fill.style.height = pct + '%';
 
-    if (status === 'skip') label.textContent = 'No milk';
-    else if (status === 'custom') label.textContent = `${litres} L`;
-    else label.textContent = `${settings.defaultLitres} L`;
+    if (status === 'skip') label.textContent = t('noMilkStatus');
+    else if (status === 'custom') label.textContent = `${litres} ${t('litresUnit')}`;
+    else label.textContent = `${settings.defaultLitres} ${t('litresUnit')}`;
   }
 
   function toggleSkip(day){
@@ -906,7 +1099,7 @@
     cell.dataset.day = day;
 
     cell.innerHTML = `
-      <div class="date-num"><span class="weekday-tag">${WEEKDAY_SHORT[new Date(viewYear, viewMonth, day).getDay()]}</span>${day}</div>
+      <div class="date-num"><span class="weekday-tag">${t('weekdays')[new Date(viewYear, viewMonth, day).getDay()]}</span>${day}</div>
       <button type="button" class="edit-btn" aria-label="Set custom amount for day ${day}">✎</button>
       <div class="bottle-wrap" tabindex="0" role="button" aria-label="Day ${day}, tap to toggle no-milk">
         <div class="bottle">
@@ -917,7 +1110,7 @@
       </div>
       <div class="edit-row">
         <input type="number" class="custom-input" step="0.5" min="0" aria-label="Custom litres for day ${day}">
-        <span class="hint">litres, Enter to save</span>
+        <span class="hint">${t('editHint')}</span>
       </div>
     `;
 
@@ -970,7 +1163,7 @@
       grid.appendChild(buildDayCell(d, isToday, isFuture));
     }
 
-    monthLabel.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+    monthLabel.textContent = `${t('months')[viewMonth]} ${viewYear}`;
     updateTotals();
   }
 
