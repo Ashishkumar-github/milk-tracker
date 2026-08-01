@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milk Ledger — Daily Consumption Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F5EEDC;
+    --paper-deep: #EFE6CE;
+    --rule: #D9C9A0;
+    --rule-red: #B0453F;
+    --ink: #2A2118;
+    --ink-soft: #6B5E4C;
+    --ink-blue: #1F3B6E;
+    --brass: #A17A3E;
+    --brass-dark: #7C5D2D;
+    --cream-white: #FFFDF6;
+    --paid-green: #4C7A52;
+    --skip-red: #B0453F;
+    --custom-blue: #1F3B6E;
+    --shadow: rgba(42,33,24,0.16);
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background: var(--paper-deep);
+    background-image:
+      repeating-linear-gradient(var(--paper-deep) 0px, var(--paper-deep) 27px, var(--rule) 28px);
+    font-family:'Inter', sans-serif;
+    color: var(--ink);
+    padding: 32px 16px 60px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .ledger-page{
+    width:100%;
+    max-width: 840px;
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 24px 60px var(--shadow), 0 2px 0 var(--rule);
+    position:relative;
+    padding: 0 28px 28px 56px;
+    overflow:hidden;
+  }
+
+  .ledger-page::before{
+    content:"";
+    position:absolute;
+    top:0; bottom:0; left:40px;
+    width:2px;
+    background: var(--rule-red);
+    opacity:0.55;
+  }
+
+  .cover-tab{
+    background: linear-gradient(135deg, var(--brass), var(--brass-dark));
+    color: var(--cream-white);
+    margin: 0 -28px 0 -56px;
+    padding: 22px 56px 20px;
+    border-radius: 6px 6px 40% 40% / 6px 6px 18px 18px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  }
+  .cover-tab h1{
+    font-family:'Special Elite', monospace;
+    font-size: 1.6rem;
+    margin: 0 0 4px;
+    letter-spacing: 0.5px;
+  }
+  .cover-tab .subtitle{
+    margin:0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+    font-weight:500;
+  }
+
+  .account-details{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .account-details label{
+    flex:1 1 160px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color: var(--ink-soft);
+    font-weight:600;
+  }
+  .account-details input{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.95rem;
+    padding:9px 10px;
+    border:1.5px solid var(--rule);
+    border-radius:6px;
+    background: var(--cream-white);
+    color: var(--ink-blue);
+    font-weight:600;
+  }
+  .account-details input:focus{
+    outline: 2px solid var(--ink-blue);
+    outline-offset:1px;
+  }
+  .default-hint{
+    font-size:0.68rem;
+    color: var(--ink-soft);
+    margin: 6px 2px 0;
+    font-weight:500;
+    text-transform:none;
+    letter-spacing:normal;
+  }
+
+  .month-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 18px;
+    margin: 22px 0 6px;
+  }
+  .month-nav button{
+    width:34px; height:34px;
+    border-radius:50%;
+    border:1.5px solid var(--brass);
+    background: var(--cream-white);
+    color: var(--brass-dark);
+    font-size:1rem;
+    cursor:pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .month-nav button:hover{ background: var(--brass); color:#fff; }
+  .month-nav button:active{ transform: scale(0.92); }
+  .month-label{
+    font-family:'Special Elite', monospace;
+    font-size:1.15rem;
+    min-width: 190px;
+    text-align:center;
+    color: var(--ink);
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:center;
+    margin: 10px 0 4px;
+    font-size:0.7rem;
+    color: var(--ink-soft);
+  }
+  .legend span{ display:flex; align-items:center; gap:5px; }
+  .legend i{ width:10px; height:10px; border-radius:3px; display:inline-block; }
+  .legend .i-default{ background: var(--rule); }
+  .legend .i-skip{ background: var(--skip-red); }
+  .legend .i-custom{ background: var(--custom-blue); }
+
+  .weekday-row{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:6px;
+    margin: 14px 0 6px;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color: var(--ink-soft);
+    font-weight:700;
+    text-align:center;
+  }
+
+  .calendar-grid{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:6px;
+    min-height: 220px;
+    transition: opacity 0.15s;
+  }
+  .calendar-grid.loading{ opacity:0.4; pointer-events:none; }
+
+  .day-cell{
+    background: var(--cream-white);
+    border:1px solid var(--rule);
+    border-radius:8px;
+    padding: 6px 4px 8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    min-height: 96px;
+    position:relative;
+  }
+  .day-cell.empty{ background:transparent; border:none; }
+  .day-cell.today{
+    border-color: var(--ink-blue);
+    box-shadow: 0 0 0 1.5px var(--ink-blue) inset;
+  }
+  .day-cell.future{ opacity: 0.72; }
+  .day-cell.skip{ background: #FBF1F0; border-color: var(--skip-red); }
+  .day-cell.custom{ background: #EEF2F8; border-color: var(--custom-blue); }
+
+  .date-num{
+    align-self:flex-start;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    font-weight:700;
+    color: var(--ink-soft);
+    padding-left:4px;
+  }
+  .day-cell.today .date-num{ color: var(--ink-blue); }
+
+  .edit-btn{
+    position:absolute;
+    top:4px; right:4px;
+    width:18px; height:18px;
+    border-radius:50%;
+    border:1px solid var(--rule);
+    background: var(--cream-white);
+    color: var(--ink-soft);
+    font-size:0.62rem;
+    line-height:1;
+    cursor:pointer;
+    padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .edit-btn:hover{ background: var(--rule); }
+
+  .bottle-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    cursor:pointer;
+    padding-top:2px;
+  }
+  .bottle{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+  }
+  .bottle-neck{
+    width:12px; height:8px;
+    border:1.5px solid var(--ink-blue);
+    border-bottom:none;
+    border-radius:3px 3px 0 0;
+    background: rgba(31,59,110,0.05);
+  }
+  .bottle-body{
+    width:30px; height:36px;
+    border:1.5px solid var(--ink-blue);
+    border-radius:5px;
+    position:relative;
+    overflow:hidden;
+    background: rgba(31,59,110,0.04);
+  }
+  .bottle-fill{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:0%;
+    background: linear-gradient(180deg, #F3EFE3, #FFFFFF);
+  }
+  .day-cell.skip .bottle-neck, .day-cell.skip .bottle-body{
+    border-color: var(--skip-red);
+    opacity:0.55;
+  }
+  .day-cell.skip .bottle::after{
+    content:"";
+    position:absolute;
+    left:-2px; right:-2px; top:2px; bottom:2px;
+    border-top: 2px solid var(--skip-red);
+    transform: rotate(24deg);
+    transform-origin: center;
+  }
+  .day-cell.custom .bottle-neck, .day-cell.custom .bottle-body{ border-color: var(--custom-blue); }
+  .day-cell.custom .bottle-fill{ background: linear-gradient(180deg, #DCE6F5, #FFFFFF); }
+
+  .status-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem;
+    font-weight:700;
+    color: var(--ink-soft);
+  }
+  .day-cell.skip .status-label{ color: var(--skip-red); }
+  .day-cell.custom .status-label{ color: var(--custom-blue); }
+
+  .edit-row{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    margin-top: 6px;
+  }
+  .day-cell.editing .bottle-wrap{ display:none; }
+  .day-cell.editing .edit-row{ display:flex; }
+  .edit-row input{
+    width: 52px;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:0.8rem;
+    color: var(--custom-blue);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:3px 2px;
+    background:#fff;
+  }
+  .edit-row .hint{ font-size:0.58rem; color: var(--ink-soft); }
+
+  .totals-bar{
+    margin-top: 22px;
+    border-top: 2px solid var(--rule-red);
+    padding-top: 14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap: 18px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .total-item{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .total-item .label{
+    font-size:0.66rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .total-item .value{
+    font-family:'JetBrains Mono', monospace;
+    font-size:1.05rem;
+    font-weight:700;
+    color: var(--ink);
+  }
+  .total-item.grand .value{
+    font-size:1.35rem;
+    color: var(--rule-red);
+    border-bottom: 3px double var(--rule-red);
+    padding-bottom:2px;
+  }
+
+  .paid-toggle{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.82rem;
+    font-weight:600;
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+  .paid-toggle input{ width:16px; height:16px; accent-color: var(--paid-green); cursor:pointer; }
+  .paid-toggle.is-paid{ color: var(--paid-green); }
+
+  .save-note{
+    position:fixed;
+    bottom:18px; left:50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--cream-white);
+    padding:8px 16px;
+    border-radius:20px;
+    font-size:0.78rem;
+    opacity:0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events:none;
+  }
+  .save-note.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+  .save-note.error{
+    background: var(--rule-red);
+    pointer-events:auto;
+    cursor:pointer;
+    font-weight:600;
+  }
+
+  @media (max-width: 640px){
+    .ledger-page{ padding: 0 12px 20px 34px; }
+    .cover-tab{ margin:0 -12px 0 -34px; padding:18px 20px 16px; }
+    .ledger-page::before{ left:24px; }
+    .day-cell{ min-height:84px; padding:5px 2px 6px; }
+    .bottle-body{ width:24px; height:30px; }
+    .weekday-row{ font-size:0.6rem; }
+    .totals-bar{ justify-content:flex-start; }
+    .legend{ font-size:0.62rem; gap:10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .calendar-grid, .save-note{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ledger-page">
+  <div class="cover-tab">
+    <h1>🥛 Milk Ledger</h1>
+    <p class="subtitle">Days count themselves — just mark when milk was skipped</p>
+  </div>
+
+  <div class="account-details">
+    <label>Milkman
+      <input id="milkmanName" type="text" placeholder="e.g. Ramesh Bhaiya">
+    </label>
+    <label>Default litres/day
+      <input id="defaultLitres" type="number" step="0.5" min="0" placeholder="0.5">
+    </label>
+    <label>Rate per litre (₹)
+      <input id="ratePerLitre" type="number" step="0.5" min="0" placeholder="60">
+    </label>
+  </div>
+  <p class="default-hint">Every day assumes the default amount automatically. Tap a day to mark "No milk," or use the ✎ icon to set a one-off amount.</p>
+
+  <div class="month-nav">
+    <button id="prevMonth" aria-label="Previous month">◀</button>
+    <div class="month-label" id="monthLabel">—</div>
+    <button id="nextMonth" aria-label="Next month">▶</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="i-default"></i> Default</span>
+    <span><i class="i-skip"></i> No milk</span>
+    <span><i class="i-custom"></i> Custom amount</span>
+  </div>
+
+  <div class="weekday-row">
+    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+
+  <div class="totals-bar">
+    <div class="total-item">
+      <span class="label">Counted so far</span>
+      <span class="value" id="daysCounted">0 / 0</span>
+    </div>
+    <div class="total-item">
+      <span class="label">No-milk days</span>
+      <span class="value" id="skipCount">0</span>
+    </div>
+    <div class="total-item">
+      <span class="label">Total litres</span>
+      <span class="value" id="totalLitres">0.0 L</span>
+    </div>
+    <div class="total-item grand">
+      <span class="label">Amount payable</span>
+      <span class="value" id="totalAmount">₹0</span>
+    </div>
+    <label class="paid-toggle" id="paidToggleLabel">
+      <input type="checkbox" id="paidCheckbox"> Marked paid
+    </label>
+  </div>
+</div>
+
+<div class="save-note" id="saveNote">Saved</div>
+
+<script>
+(function(){
+  const CURRENCY = '₹';
+  const BOTTLE_MAX = 2; // litres at which the bottle visually reads "full"
+  const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  const today = new Date();
+  let viewYear = today.getFullYear();
+  let viewMonth = today.getMonth(); // 0-indexed
+  let monthData = { days:{}, paid:false };
+  let settings = { rate:60, milkmanName:'', defaultLitres:0.5 };
+  let saveTimer = null;
+
+  const grid = document.getElementById('calendarGrid');
+  const monthLabel = document.getElementById('monthLabel');
+  const daysCountedEl = document.getElementById('daysCounted');
+  const skipCountEl = document.getElementById('skipCount');
+  const totalLitresEl = document.getElementById('totalLitres');
+  const totalAmountEl = document.getElementById('totalAmount');
+  const paidCheckbox = document.getElementById('paidCheckbox');
+  const paidLabel = document.getElementById('paidToggleLabel');
+  const milkmanInput = document.getElementById('milkmanName');
+  const rateInput = document.getElementById('ratePerLitre');
+  const defaultLitresInput = document.getElementById('defaultLitres');
+  const saveNote = document.getElementById('saveNote');
+
+  function monthKey(y, m){
+    return `milk:${y}-${String(m+1).padStart(2,'0')}`;
+  }
+
+  function flashSaved(){
+    saveNote.classList.remove('error');
+    saveNote.textContent = 'Saved';
+    saveNote.onclick = null;
+    saveNote.classList.add('show');
+    clearTimeout(flashSaved._t);
+    flashSaved._t = setTimeout(()=> saveNote.classList.remove('show'), 1100);
+  }
+
+  function flashError(retryFn){
+    clearTimeout(flashSaved._t);
+    saveNote.textContent = 'Could not save — tap to retry';
+    saveNote.classList.add('show', 'error');
+    saveNote.onclick = () => { saveNote.classList.remove('show'); retryFn(); };
+  }
+
+  async function withRetry(fn, attempts = 3, delayMs = 600){
+    let lastErr;
+    for (let i = 0; i < attempts; i++){
+      try{ return await fn(); }
+      catch(e){
+        lastErr = e;
+        if (i < attempts - 1) await new Promise(r => setTimeout(r, delayMs * (i + 1)));
+      }
+    }
+    throw lastErr;
+  }
+
+  async function loadSettings(){
+    try{
+      const res = await withRetry(() => window.storage.get('settings', false), 2, 500);
+      const parsed = res ? JSON.parse(res.value) : {};
+      settings = {
+        rate: parsed.rate ?? 60,
+        milkmanName: parsed.milkmanName ?? '',
+        defaultLitres: parsed.defaultLitres ?? 0.5
+      };
+    }catch(e){
+      settings = { rate:60, milkmanName:'', defaultLitres:0.5 };
+    }
+    milkmanInput.value = settings.milkmanName || '';
+    rateInput.value = settings.rate;
+    defaultLitresInput.value = settings.defaultLitres;
+  }
+
+  async function saveSettings(){
+    try{
+      await withRetry(() => window.storage.set('settings', JSON.stringify(settings), false));
+      flashSaved();
+    }catch(e){
+      console.error('Could not save settings', e);
+      flashError(saveSettings);
+    }
+  }
+
+  // Migrates old-format entries (plain numbers from the previous version)
+  // into the new { type, value } shape so existing data isn't lost.
+  function migrateDays(days){
+    const out = {};
+    Object.keys(days || {}).forEach(k => {
+      const v = days[k];
+      if (typeof v === 'number'){
+        out[k] = v === 0 ? { type:'skip' } : { type:'custom', value:v };
+      } else if (v && typeof v === 'object'){
+        out[k] = v;
+      }
+    });
+    return out;
+  }
+
+  async function loadMonth(y, m){
+    try{
+      const res = await withRetry(() => window.storage.get(monthKey(y,m), false), 2, 500);
+      const parsed = res ? JSON.parse(res.value) : { days:{}, paid:false };
+      monthData = { days: migrateDays(parsed.days), paid: !!parsed.paid };
+    }catch(e){
+      monthData = { days:{}, paid:false };
+    }
+  }
+
+  async function saveMonth(){
+    const y = viewYear, m = viewMonth;
+    const snapshot = JSON.stringify(monthData);
+    try{
+      await withRetry(() => window.storage.set(monthKey(y, m), snapshot, false));
+      flashSaved();
+    }catch(e){
+      console.error('Could not save month data', e);
+      flashError(() => { if (viewYear === y && viewMonth === m) saveMonth(); });
+    }
+  }
+
+  function scheduleSave(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveMonth, 300);
+  }
+
+  function isFutureMonthView(){
+    return viewYear > today.getFullYear() ||
+      (viewYear === today.getFullYear() && viewMonth > today.getMonth());
+  }
+
+  function elapsedDaysInView(){
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    if (viewYear < today.getFullYear() || (viewYear === today.getFullYear() && viewMonth < today.getMonth())){
+      return daysInMonth; // fully past month — everything already happened
+    }
+    if (viewYear === today.getFullYear() && viewMonth === today.getMonth()){
+      return today.getDate(); // running total, up to today
+    }
+    return daysInMonth; // future month — project the whole month using the default
+  }
+
+  function effectiveLitres(day){
+    const entry = monthData.days[day];
+    if (!entry) return settings.defaultLitres;
+    if (entry.type === 'skip') return 0;
+    if (entry.type === 'custom') return entry.value;
+    return settings.defaultLitres;
+  }
+
+  function updateTotals(){
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const elapsed = elapsedDaysInView();
+
+    let totalLitres = 0;
+    let skipCount = 0;
+    for (let d = 1; d <= elapsed; d++){
+      totalLitres += effectiveLitres(d);
+      const entry = monthData.days[d];
+      if (entry && entry.type === 'skip') skipCount++;
+    }
+    const totalAmount = totalLitres * (parseFloat(settings.rate) || 0);
+
+    daysCountedEl.textContent = `${elapsed} / ${daysInMonth}`;
+    skipCountEl.textContent = skipCount;
+    totalLitresEl.textContent = `${totalLitres.toFixed(1)} L`;
+    totalAmountEl.textContent = `${CURRENCY}${totalAmount.toFixed(0)}`;
+
+    const daysLabel = document.querySelector('#daysCounted').previousElementSibling;
+    const amountLabel = document.querySelector('#totalAmount').previousElementSibling;
+    if (isFutureMonthView()){
+      daysLabel.textContent = 'Projected days';
+      amountLabel.textContent = 'Projected amount';
+    } else {
+      daysLabel.textContent = 'Counted so far';
+      amountLabel.textContent = 'Amount payable';
+    }
+
+    paidCheckbox.checked = !!monthData.paid;
+    paidLabel.classList.toggle('is-paid', !!monthData.paid);
+  }
+
+  function cellStatusClass(day){
+    const entry = monthData.days[day];
+    if (entry && entry.type === 'skip') return 'skip';
+    if (entry && entry.type === 'custom') return 'custom';
+    return 'default';
+  }
+
+  function refreshCellVisual(cell, day){
+    const status = cellStatusClass(day);
+    cell.classList.remove('skip', 'custom');
+    if (status === 'skip') cell.classList.add('skip');
+    if (status === 'custom') cell.classList.add('custom');
+
+    const litres = effectiveLitres(day);
+    const fill = cell.querySelector('.bottle-fill');
+    const label = cell.querySelector('.status-label');
+    const pct = Math.min(1, litres / BOTTLE_MAX) * 100;
+    fill.style.height = pct + '%';
+
+    if (status === 'skip') label.textContent = 'No milk';
+    else if (status === 'custom') label.textContent = `${litres} L`;
+    else label.textContent = `${settings.defaultLitres} L`;
+  }
+
+  function toggleSkip(day){
+    const entry = monthData.days[day];
+    if (entry && entry.type === 'skip'){
+      delete monthData.days[day]; // back to default
+    } else {
+      monthData.days[day] = { type:'skip' };
+    }
+    scheduleSave();
+    updateTotals();
+    const cell = grid.querySelector(`[data-day="${day}"]`);
+    if (cell) refreshCellVisual(cell, day);
+  }
+
+  function commitCustom(day, rawValue){
+    let value = Math.max(0, Math.round((parseFloat(rawValue) || 0) * 2) / 2);
+    if (value === settings.defaultLitres){
+      delete monthData.days[day];
+    } else if (value === 0){
+      monthData.days[day] = { type:'skip' };
+    } else {
+      monthData.days[day] = { type:'custom', value };
+    }
+    scheduleSave();
+    updateTotals();
+    const cell = grid.querySelector(`[data-day="${day}"]`);
+    if (cell){
+      cell.classList.remove('editing');
+      refreshCellVisual(cell, day);
+    }
+  }
+
+  function buildDayCell(day, isToday, isFuture){
+    const cell = document.createElement('div');
+    cell.className = 'day-cell' + (isToday ? ' today' : '') + (isFuture ? ' future' : '');
+    cell.dataset.day = day;
+
+    cell.innerHTML = `
+      <div class="date-num">${day}</div>
+      <button type="button" class="edit-btn" aria-label="Set custom amount for day ${day}">✎</button>
+      <div class="bottle-wrap" tabindex="0" role="button" aria-label="Day ${day}, tap to toggle no-milk">
+        <div class="bottle">
+          <div class="bottle-neck"></div>
+          <div class="bottle-body"><div class="bottle-fill"></div></div>
+        </div>
+        <div class="status-label"></div>
+      </div>
+      <div class="edit-row">
+        <input type="number" class="custom-input" step="0.5" min="0" aria-label="Custom litres for day ${day}">
+        <span class="hint">litres, Enter to save</span>
+      </div>
+    `;
+
+    const bottleWrap = cell.querySelector('.bottle-wrap');
+    const editBtn = cell.querySelector('.edit-btn');
+    const customInput = cell.querySelector('.custom-input');
+
+    bottleWrap.addEventListener('click', () => toggleSkip(day));
+    bottleWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleSkip(day); }
+    });
+
+    editBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isEditing = cell.classList.toggle('editing');
+      if (isEditing){
+        customInput.value = effectiveLitres(day);
+        customInput.focus();
+        customInput.select();
+      }
+    });
+
+    customInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') customInput.blur();
+      if (e.key === 'Escape'){ cell.classList.remove('editing'); }
+    });
+    customInput.addEventListener('blur', () => {
+      if (cell.classList.contains('editing')) commitCustom(day, customInput.value);
+    });
+
+    refreshCellVisual(cell, day);
+    return cell;
+  }
+
+  function renderCalendar(){
+    grid.innerHTML = '';
+    const firstDayIndex = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const elapsed = elapsedDaysInView();
+
+    for (let i = 0; i < firstDayIndex; i++){
+      const empty = document.createElement('div');
+      empty.className = 'day-cell empty';
+      grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++){
+      const isToday = (viewYear === today.getFullYear() && viewMonth === today.getMonth() && d === today.getDate());
+      const isFuture = d > elapsed;
+      grid.appendChild(buildDayCell(d, isToday, isFuture));
+    }
+
+    monthLabel.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+    updateTotals();
+  }
+
+  async function goToMonth(y, m){
+    grid.classList.add('loading');
+    viewYear = y;
+    viewMonth = m;
+    await loadMonth(viewYear, viewMonth);
+    renderCalendar();
+    grid.classList.remove('loading');
+  }
+
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    let m = viewMonth - 1, y = viewYear;
+    if (m < 0){ m = 11; y--; }
+    goToMonth(y, m);
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    let m = viewMonth + 1, y = viewYear;
+    if (m > 11){ m = 0; y++; }
+    goToMonth(y, m);
+  });
+
+  paidCheckbox.addEventListener('change', () => {
+    monthData.paid = paidCheckbox.checked;
+    paidLabel.classList.toggle('is-paid', monthData.paid);
+    scheduleSave();
+  });
+
+  milkmanInput.addEventListener('change', () => {
+    settings.milkmanName = milkmanInput.value.trim();
+    saveSettings();
+  });
+  rateInput.addEventListener('change', () => {
+    settings.rate = parseFloat(rateInput.value) || 0;
+    saveSettings();
+    updateTotals();
+  });
+  defaultLitresInput.addEventListener('change', () => {
+    settings.defaultLitres = parseFloat(defaultLitresInput.value) || 0;
+    saveSettings();
+    renderCalendar(); // default affects every non-overridden cell's shown amount
+  });
+
+  (async function init(){
+    grid.classList.add('loading');
+    await loadSettings();
+    await loadMonth(viewYear, viewMonth);
+    renderCalendar();
+    grid.classList.remove('loading');
+  })();
+})();
+</script>
+
+</body>
+</html>
