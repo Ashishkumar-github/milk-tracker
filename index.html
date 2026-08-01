@@ -22,6 +22,39 @@
     --skip-red: #B0453F;
     --custom-blue: #1F3B6E;
     --shadow: rgba(42,33,24,0.16);
+    --skip-bg: #FBF1F0;
+    --custom-bg: #EEF2F8;
+    --bottle-fill-a: #F3EFE3;
+    --bottle-fill-b: #FFFFFF;
+    --bottle-fill-custom-a: #DCE6F5;
+    --bottle-fill-custom-b: #FFFFFF;
+    --on-brass: #FFFDF6;
+    color-scheme: light;
+    transition: background-color 0.4s ease;
+  }
+
+  body.dark-mode{
+    --paper: #241F1A;
+    --paper-deep: #1A1611;
+    --rule: #3B342A;
+    --rule-red: #E08880;
+    --ink: #EDE6D6;
+    --ink-soft: #B4A996;
+    --ink-blue: #8FB4EA;
+    --brass: #C79A52;
+    --brass-dark: #9C7738;
+    --cream-white: #2E2920;
+    --paid-green: #86C98F;
+    --skip-red: #E08880;
+    --custom-blue: #8FB4EA;
+    --shadow: rgba(0,0,0,0.55);
+    --skip-bg: #3A2723;
+    --custom-bg: #1F2B3C;
+    --bottle-fill-a: #453F30;
+    --bottle-fill-b: #322C22;
+    --bottle-fill-custom-a: #29344A;
+    --bottle-fill-custom-b: #1F2B3C;
+    color-scheme: dark;
   }
 
   *{ box-sizing:border-box; }
@@ -46,26 +79,18 @@
     border-radius: 6px;
     box-shadow: 0 24px 60px var(--shadow), 0 2px 0 var(--rule);
     position:relative;
-    padding: 0 28px 28px 56px;
+    padding: 0 28px 28px;
     overflow:hidden;
-  }
-
-  .ledger-page::before{
-    content:"";
-    position:absolute;
-    top:0; bottom:0; left:40px;
-    width:2px;
-    background: var(--rule-red);
-    opacity:0.55;
   }
 
   .cover-tab{
     background: linear-gradient(135deg, var(--brass), var(--brass-dark));
-    color: var(--cream-white);
-    margin: 0 -28px 0 -56px;
-    padding: 22px 56px 20px;
+    color: var(--on-brass);
+    margin: 0 -28px 0 -28px;
+    padding: 22px 28px 20px;
     border-radius: 6px 6px 40% 40% / 6px 6px 18px 18px;
     box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    position:relative;
   }
   .cover-tab h1{
     font-family:'Special Elite', monospace;
@@ -78,7 +103,26 @@
     font-size: 0.85rem;
     opacity: 0.9;
     font-weight:500;
+    padding-right: 44px;
   }
+
+  .theme-toggle{
+    position:absolute;
+    top:16px; right:16px;
+    width:34px; height:34px;
+    border-radius:50%;
+    border:1.5px solid var(--on-brass);
+    background: rgba(255,255,255,0.15);
+    color: var(--on-brass);
+    font-size:1rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .theme-toggle:hover{ background: rgba(255,255,255,0.28); }
+  .theme-toggle:active{ transform: scale(0.9); }
 
   .account-details{
     display:flex;
@@ -202,8 +246,8 @@
     box-shadow: 0 0 0 1.5px var(--ink-blue) inset;
   }
   .day-cell.future{ opacity: 0.72; }
-  .day-cell.skip{ background: #FBF1F0; border-color: var(--skip-red); }
-  .day-cell.custom{ background: #EEF2F8; border-color: var(--custom-blue); }
+  .day-cell.skip{ background: var(--skip-bg); border-color: var(--skip-red); }
+  .day-cell.custom{ background: var(--custom-bg); border-color: var(--custom-blue); }
 
   .date-num{
     align-self:flex-start;
@@ -266,7 +310,7 @@
     position:absolute;
     left:0; right:0; bottom:0;
     height:0%;
-    background: linear-gradient(180deg, #F3EFE3, #FFFFFF);
+    background: linear-gradient(180deg, var(--bottle-fill-a), var(--bottle-fill-b));
   }
   .day-cell.skip .bottle-neck, .day-cell.skip .bottle-body{
     border-color: var(--skip-red);
@@ -281,7 +325,7 @@
     transform-origin: center;
   }
   .day-cell.custom .bottle-neck, .day-cell.custom .bottle-body{ border-color: var(--custom-blue); }
-  .day-cell.custom .bottle-fill{ background: linear-gradient(180deg, #DCE6F5, #FFFFFF); }
+  .day-cell.custom .bottle-fill{ background: linear-gradient(180deg, var(--bottle-fill-custom-a), var(--bottle-fill-custom-b)); }
 
   .status-label{
     font-family:'JetBrains Mono', monospace;
@@ -383,15 +427,91 @@
     font-weight:600;
   }
 
-  @media (max-width: 640px){
-    .ledger-page{ padding: 0 12px 20px 34px; }
-    .cover-tab{ margin:0 -12px 0 -34px; padding:18px 20px 16px; }
-    .ledger-page::before{ left:24px; }
-    .day-cell{ min-height:84px; padding:5px 2px 6px; }
-    .bottle-body{ width:24px; height:30px; }
-    .weekday-row{ font-size:0.6rem; }
-    .totals-bar{ justify-content:flex-start; }
-    .legend{ font-size:0.62rem; gap:10px; }
+  .weekday-tag{ display:none; }
+
+  /* ---- Tablet: keep the grid, just make touch targets comfortable ---- */
+  @media (max-width: 900px) and (min-width: 561px){
+    .ledger-page{ max-width: 100%; padding: 0 20px 24px; }
+    .cover-tab{ margin: 0 -20px; }
+    .day-cell{ min-height: 104px; padding: 8px 4px 10px; }
+    .bottle-body{ width: 32px; height: 40px; }
+    .bottle-neck{ width: 13px; }
+    .edit-btn{ width: 22px; height: 22px; font-size: 0.7rem; }
+    .status-label{ font-size: 0.7rem; }
+    .totals-bar{ gap: 22px; }
+  }
+
+  /* ---- Phone: agenda list instead of a cramped 7-column grid ---- */
+  @media (max-width: 560px){
+    body{ padding: 16px 8px 50px; }
+    .ledger-page{ padding: 0 10px 18px; border-radius:0; }
+    .cover-tab{ margin:0 -10px; padding:16px 16px 14px; }
+    .cover-tab h1{ font-size:1.3rem; }
+    .theme-toggle{ width:30px; height:30px; top:12px; right:12px; font-size:0.9rem; }
+    .cover-tab .subtitle{ padding-right:38px; }
+    .account-details{ gap:10px; }
+    .account-details label{ flex:1 1 100%; }
+    .legend{ font-size:0.64rem; gap:8px; }
+
+    .weekday-row{ display:none; }
+    .weekday-tag{
+      display:inline-block;
+      font-size:0.6rem;
+      color: var(--ink-soft);
+      margin-right:6px;
+      text-transform:uppercase;
+    }
+
+    .calendar-grid{ grid-template-columns: 1fr; gap:8px; min-height:auto; }
+    .day-cell.empty{ display:none; }
+
+    .day-cell{
+      flex-direction:row;
+      align-items:center;
+      justify-content:space-between;
+      min-height:auto;
+      padding: 10px 12px;
+      gap:10px;
+    }
+    .date-num{
+      order:1;
+      padding-left:0;
+      font-size:0.85rem;
+      flex:0 0 auto;
+      display:flex;
+      align-items:baseline;
+    }
+    .bottle-wrap{
+      order:2;
+      flex-direction:row;
+      justify-content:flex-start;
+      align-items:center;
+      flex:1 1 auto;
+      padding-top:0;
+      gap:10px;
+      min-height:44px; /* comfortable tap target */
+    }
+    .bottle{ flex-shrink:0; }
+    .edit-btn{
+      order:3;
+      position:static;
+      width:32px; height:32px;
+      font-size:0.8rem;
+      flex-shrink:0;
+    }
+    .edit-row{
+      order:2;
+      flex:1 1 auto;
+      flex-direction:row;
+      align-items:center;
+      margin-top:0;
+      gap:8px;
+    }
+    .edit-row .hint{ display:none; }
+    .edit-row input{ width:64px; }
+
+    .totals-bar{ justify-content:flex-start; gap:16px 20px; }
+    .total-item.grand{ flex:1 1 100%; order:-1; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -403,6 +523,7 @@
 
 <div class="ledger-page">
   <div class="cover-tab">
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme"></button>
     <h1>🥛 Milk Ledger</h1>
     <p class="subtitle">Days count themselves — just mark when milk was skipped</p>
   </div>
@@ -489,6 +610,82 @@
   const defaultLitresInput = document.getElementById('defaultLitres');
   const saveNote = document.getElementById('saveNote');
 
+  // window.storage only exists inside Claude.ai's artifact viewer. When this
+  // file is self-hosted elsewhere, that API isn't present on the page, so
+  // every save/load call fails. This polyfill makes the same calls work
+  // using the browser's own localStorage instead — only installed if
+  // window.storage isn't already provided by the Claude.ai environment.
+  if (!window.storage){
+    const LS_PREFIX = 'milkledger::';
+    function lsKey(key, shared){ return LS_PREFIX + (shared ? 'shared:' : 'personal:') + key; }
+    window.storage = {
+      async get(key, shared){
+        const raw = localStorage.getItem(lsKey(key, shared));
+        if (raw === null) throw new Error('Key not found: ' + key);
+        return { key, value: raw, shared: !!shared };
+      },
+      async set(key, value, shared){
+        localStorage.setItem(lsKey(key, shared), value);
+        return { key, value, shared: !!shared };
+      },
+      async delete(key, shared){
+        localStorage.removeItem(lsKey(key, shared));
+        return { key, deleted: true, shared: !!shared };
+      },
+      async list(prefix, shared){
+        const wantPrefix = LS_PREFIX + (shared ? 'shared:' : 'personal:') + (prefix || '');
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++){
+          const k = localStorage.key(i);
+          if (k && k.startsWith(wantPrefix)) keys.push(k.slice(LS_PREFIX.length + (shared ? 7 : 9)));
+        }
+        return { keys, prefix, shared: !!shared };
+      }
+    };
+  }
+
+  const WEEKDAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const themeToggleBtn = document.getElementById('themeToggle');
+
+  // Theme has three modes: 'auto' (follows device clock, dark 7pm–6am),
+  // 'light' and 'dark' (manual, user-forced). The choice is remembered
+  // in settings so it persists across sessions.
+  function isNightByClock(){
+    const hour = new Date().getHours();
+    return hour >= 19 || hour < 6;
+  }
+
+  function applyTheme(){
+    const mode = settings.themeMode || 'auto';
+    const isDark = mode === 'dark' || (mode === 'auto' && isNightByClock());
+    document.body.classList.toggle('dark-mode', isDark);
+
+    if (mode === 'auto'){
+      themeToggleBtn.textContent = isDark ? '🌗' : '🌗';
+      themeToggleBtn.title = `Theme: Auto (currently ${isDark ? 'dark' : 'light'}) — tap to force light`;
+    } else if (mode === 'light'){
+      themeToggleBtn.textContent = '☀️';
+      themeToggleBtn.title = 'Theme: Light (forced) — tap to force dark';
+    } else {
+      themeToggleBtn.textContent = '🌙';
+      themeToggleBtn.title = 'Theme: Dark (forced) — tap to return to Auto';
+    }
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    const mode = settings.themeMode || 'auto';
+    settings.themeMode = mode === 'auto' ? 'light' : (mode === 'light' ? 'dark' : 'auto');
+    applyTheme();
+    saveSettings();
+  });
+
+  // Re-check the clock periodically in case the page is left open across
+  // sunset/sunrise while in Auto mode.
+  setInterval(() => { if ((settings.themeMode || 'auto') === 'auto') applyTheme(); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && (settings.themeMode || 'auto') === 'auto') applyTheme();
+  });
+
   function monthKey(y, m){
     return `milk:${y}-${String(m+1).padStart(2,'0')}`;
   }
@@ -528,14 +725,16 @@
       settings = {
         rate: parsed.rate ?? 60,
         milkmanName: parsed.milkmanName ?? '',
-        defaultLitres: parsed.defaultLitres ?? 0.5
+        defaultLitres: parsed.defaultLitres ?? 0.5,
+        themeMode: parsed.themeMode ?? 'auto'
       };
     }catch(e){
-      settings = { rate:60, milkmanName:'', defaultLitres:0.5 };
+      settings = { rate:60, milkmanName:'', defaultLitres:0.5, themeMode:'auto' };
     }
     milkmanInput.value = settings.milkmanName || '';
     rateInput.value = settings.rate;
     defaultLitresInput.value = settings.defaultLitres;
+    applyTheme();
   }
 
   async function saveSettings(){
@@ -707,7 +906,7 @@
     cell.dataset.day = day;
 
     cell.innerHTML = `
-      <div class="date-num">${day}</div>
+      <div class="date-num"><span class="weekday-tag">${WEEKDAY_SHORT[new Date(viewYear, viewMonth, day).getDay()]}</span>${day}</div>
       <button type="button" class="edit-btn" aria-label="Set custom amount for day ${day}">✎</button>
       <div class="bottle-wrap" tabindex="0" role="button" aria-label="Day ${day}, tap to toggle no-milk">
         <div class="bottle">
