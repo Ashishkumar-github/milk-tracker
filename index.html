@@ -1,12 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="IzPof2McxI-u5ZvLRgYk6sucjx2uW7qi-5ecKyI98vY" />
-<meta name="google-adsense-account" content="ca-pub-5728777402602871">
-<title>Milk Ledger — Daily Consumption Tracker</title>
-<!--icon-->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Ledger — Milk & Newspaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!--icon-->
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -50,1216 +51,136 @@
   "operatingSystem": "All"
 }
 </script>
-<style>
-  :root{
-    --paper: #F5EEDC;
-    --paper-deep: #EFE6CE;
-    --rule: #D9C9A0;
-    --rule-red: #B0453F;
-    --ink: #2A2118;
-    --ink-soft: #6B5E4C;
-    --ink-blue: #1F3B6E;
-    --brass: #A17A3E;
-    --brass-dark: #7C5D2D;
-    --cream-white: #FFFDF6;
-    --paid-green: #4C7A52;
-    --skip-red: #B0453F;
-    --custom-blue: #1F3B6E;
-    --shadow: rgba(42,33,24,0.16);
-    --skip-bg: #FBF1F0;
-    --custom-bg: #EEF2F8;
-    --bottle-fill-a: #F3EFE3;
-    --bottle-fill-b: #FFFFFF;
-    --bottle-fill-custom-a: #DCE6F5;
-    --bottle-fill-custom-b: #FFFFFF;
-    --on-brass: #FFFDF6;
-    color-scheme: light;
-    transition: background-color 0.4s ease;
-  }
-
-  body.dark-mode{
-    --paper: #241F1A;
-    --paper-deep: #1A1611;
-    --rule: #3B342A;
-    --rule-red: #E08880;
-    --ink: #EDE6D6;
-    --ink-soft: #B4A996;
-    --ink-blue: #8FB4EA;
-    --brass: #C79A52;
-    --brass-dark: #9C7738;
-    --cream-white: #2E2920;
-    --paid-green: #86C98F;
-    --skip-red: #E08880;
-    --custom-blue: #8FB4EA;
-    --shadow: rgba(0,0,0,0.55);
-    --skip-bg: #3A2723;
-    --custom-bg: #1F2B3C;
-    --bottle-fill-a: #453F30;
-    --bottle-fill-b: #322C22;
-    --bottle-fill-custom-a: #29344A;
-    --bottle-fill-custom-b: #1F2B3C;
-    color-scheme: dark;
-  }
-
-  *{ box-sizing:border-box; }
-
-  body{
-    margin:0;
-    min-height:100vh;
-    background: var(--paper-deep);
-    background-image:
-      repeating-linear-gradient(var(--paper-deep) 0px, var(--paper-deep) 27px, var(--rule) 28px);
-    font-family:'Inter', sans-serif;
-    color: var(--ink);
-    padding: 32px 16px 60px;
-    display:flex;
-    justify-content:center;
-  }
-
-  .ledger-page{
-    width:100%;
-    max-width: 840px;
-    background: var(--paper);
-    border-radius: 6px;
-    box-shadow: 0 24px 60px var(--shadow), 0 2px 0 var(--rule);
-    position:relative;
-    padding: 0 28px 28px;
-    overflow:hidden;
-  }
-
-  .cover-tab{
-    background: linear-gradient(135deg, var(--brass), var(--brass-dark));
-    color: var(--on-brass);
-    margin: 0 -28px 0 -28px;
-    padding: 22px 28px 20px;
-    border-radius: 6px 6px 40% 40% / 6px 6px 18px 18px;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
-    position:relative;
-  }
-  .cover-tab h1{
-    font-family:'Special Elite', monospace;
-    font-size: 1.6rem;
-    margin: 34px 0 4px;
-    letter-spacing: 0.5px;
-    text-align:center;
-  }
-  .cover-tab .subtitle{
-    margin:0;
-    font-size: 0.85rem;
-    opacity: 0.9;
-    font-weight:500;
-    text-align:center;
-  }
-
-  .theme-toggle{
-    position:absolute;
-    top:16px; right:16px;
-    width:34px; height:34px;
-    border-radius:50%;
-    border:1.5px solid var(--on-brass);
-    background: rgba(255,255,255,0.15);
-    color: var(--on-brass);
-    font-size:1rem;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    transition: background 0.2s, transform 0.15s;
-  }
-  .theme-toggle:hover{ background: rgba(255,255,255,0.28); }
-  .theme-toggle:active{ transform: scale(0.9); }
-
-  .lang-toggle{
-    position:absolute;
-    top:16px; left:16px;
-    height:30px;
-    padding: 0 12px;
-    border-radius:16px;
-    border:1.5px solid var(--on-brass);
-    background: rgba(255,255,255,0.15);
-    color: var(--on-brass);
-    font-size:0.75rem;
-    font-weight:700;
-    cursor:pointer;
-    transition: background 0.2s, transform 0.15s;
-  }
-  .lang-toggle:hover{ background: rgba(255,255,255,0.28); }
-  .lang-toggle:active{ transform: scale(0.94); }
-
-  .account-details{
-    display:flex;
-    flex-wrap:wrap;
-    gap: 14px;
-    margin-top: 18px;
-  }
-  .account-details label{
-    flex:1 1 160px;
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-    font-size:0.72rem;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color: var(--ink-soft);
-    font-weight:600;
-  }
-  .account-details input{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.95rem;
-    padding:9px 10px;
-    border:1.5px solid var(--rule);
-    border-radius:6px;
-    background: var(--cream-white);
-    color: var(--ink-blue);
-    font-weight:600;
-  }
-  .account-details input:focus{
-    outline: 2px solid var(--ink-blue);
-    outline-offset:1px;
-  }
-  .default-hint{
-    font-size:0.68rem;
-    color: var(--ink-soft);
-    margin: 6px 2px 0;
-    font-weight:500;
-    text-transform:none;
-    letter-spacing:normal;
-  }
-
-  .month-nav{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap: 18px;
-    margin: 22px 0 6px;
-  }
-  .month-nav button{
-    width:34px; height:34px;
-    border-radius:50%;
-    border:1.5px solid var(--brass);
-    background: var(--cream-white);
-    color: var(--brass-dark);
-    font-size:1rem;
-    cursor:pointer;
-    transition: transform 0.15s, background 0.15s;
-  }
-  .month-nav button:hover{ background: var(--brass); color:#fff; }
-  .month-nav button:active{ transform: scale(0.92); }
-  .month-label{
-    font-family:'Special Elite', monospace;
-    font-size:1.15rem;
-    min-width: 190px;
-    text-align:center;
-    color: var(--ink);
-  }
-
-  .legend{
-    display:flex;
-    flex-wrap:wrap;
-    gap:14px;
-    justify-content:center;
-    margin: 10px 0 4px;
-    font-size:0.7rem;
-    color: var(--ink-soft);
-  }
-  .legend span{ display:flex; align-items:center; gap:5px; }
-  .legend i{ width:10px; height:10px; border-radius:3px; display:inline-block; }
-  .legend .i-default{ background: var(--rule); }
-  .legend .i-skip{ background: var(--skip-red); }
-  .legend .i-custom{ background: var(--custom-blue); }
-
-  .weekday-row{
-    display:grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap:6px;
-    margin: 14px 0 6px;
-    font-size:0.7rem;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color: var(--ink-soft);
-    font-weight:700;
-    text-align:center;
-  }
-
-  .calendar-grid{
-    display:grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap:6px;
-    min-height: 220px;
-    transition: opacity 0.15s;
-  }
-  .calendar-grid.loading{ opacity:0.4; pointer-events:none; }
-
-  .day-cell{
-    background: var(--cream-white);
-    border:1px solid var(--rule);
-    border-radius:8px;
-    padding: 6px 4px 8px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:3px;
-    min-height: 96px;
-    position:relative;
-  }
-  .day-cell.empty{ background:transparent; border:none; }
-  .day-cell.today{
-    border-color: var(--ink-blue);
-    box-shadow: 0 0 0 1.5px var(--ink-blue) inset;
-  }
-  .day-cell.future{ opacity: 0.72; }
-  .day-cell.skip{ background: var(--skip-bg); border-color: var(--skip-red); }
-  .day-cell.custom{ background: var(--custom-bg); border-color: var(--custom-blue); }
-
-  .date-num{
-    align-self:flex-start;
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.78rem;
-    font-weight:700;
-    color: var(--ink-soft);
-    padding-left:4px;
-  }
-  .day-cell.today .date-num{ color: var(--ink-blue); }
-
-  .edit-btn{
-    position:absolute;
-    top:4px; right:4px;
-    width:18px; height:18px;
-    border-radius:50%;
-    border:1px solid var(--rule);
-    background: var(--cream-white);
-    color: var(--ink-soft);
-    font-size:0.62rem;
-    line-height:1;
-    cursor:pointer;
-    padding:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  .edit-btn:hover{ background: var(--rule); }
-
-  .bottle-wrap{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:3px;
-    cursor:pointer;
-    padding-top:2px;
-  }
-  .bottle{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    position:relative;
-  }
-  .bottle-neck{
-    width:12px; height:8px;
-    border:1.5px solid var(--ink-blue);
-    border-bottom:none;
-    border-radius:3px 3px 0 0;
-    background: rgba(31,59,110,0.05);
-  }
-  .bottle-body{
-    width:30px; height:36px;
-    border:1.5px solid var(--ink-blue);
-    border-radius:5px;
-    position:relative;
-    overflow:hidden;
-    background: rgba(31,59,110,0.04);
-  }
-  .bottle-fill{
-    position:absolute;
-    left:0; right:0; bottom:0;
-    height:0%;
-    background: linear-gradient(180deg, var(--bottle-fill-a), var(--bottle-fill-b));
-  }
-  .day-cell.skip .bottle-neck, .day-cell.skip .bottle-body{
-    border-color: var(--skip-red);
-    opacity:0.55;
-  }
-  .day-cell.skip .bottle::after{
-    content:"";
-    position:absolute;
-    left:-2px; right:-2px; top:2px; bottom:2px;
-    border-top: 2px solid var(--skip-red);
-    transform: rotate(24deg);
-    transform-origin: center;
-  }
-  .day-cell.custom .bottle-neck, .day-cell.custom .bottle-body{ border-color: var(--custom-blue); }
-  .day-cell.custom .bottle-fill{ background: linear-gradient(180deg, var(--bottle-fill-custom-a), var(--bottle-fill-custom-b)); }
-
-  .status-label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.66rem;
-    font-weight:700;
-    color: var(--ink-soft);
-  }
-  .day-cell.skip .status-label{ color: var(--skip-red); }
-  .day-cell.custom .status-label{ color: var(--custom-blue); }
-
-  .edit-row{
-    display:none;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-    margin-top: 6px;
-  }
-  .day-cell.editing .bottle-wrap{ display:none; }
-  .day-cell.editing .edit-row{ display:flex; }
-  .edit-row input{
-    width: 52px;
-    text-align:center;
-    font-family:'JetBrains Mono', monospace;
-    font-weight:700;
-    font-size:0.8rem;
-    color: var(--custom-blue);
-    border:1px solid var(--rule);
-    border-radius:4px;
-    padding:3px 2px;
-    background:#fff;
-  }
-  .edit-row .hint{ font-size:0.58rem; color: var(--ink-soft); }
-
-  .totals-bar{
-    margin-top: 22px;
-    border-top: 2px solid var(--rule-red);
-    padding-top: 14px;
-    display:flex;
-    flex-wrap:wrap;
-    gap: 18px;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .total-item{
-    display:flex;
-    flex-direction:column;
-    gap:2px;
-  }
-  .total-item .label{
-    font-size:0.66rem;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--ink-soft);
-    font-weight:600;
-  }
-  .total-item .value{
-    font-family:'JetBrains Mono', monospace;
-    font-size:1.05rem;
-    font-weight:700;
-    color: var(--ink);
-  }
-  .total-item.grand .value{
-    font-size:1.35rem;
-    color: var(--rule-red);
-    border-bottom: 3px double var(--rule-red);
-    padding-bottom:2px;
-  }
-
-  .paid-toggle{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:0.82rem;
-    font-weight:600;
-    color: var(--ink-soft);
-    cursor:pointer;
-  }
-  .paid-toggle input{ width:16px; height:16px; accent-color: var(--paid-green); cursor:pointer; }
-  .paid-toggle.is-paid{ color: var(--paid-green); }
-
-  .our-apps{
-    margin-top: 26px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-  }
-  .our-apps .section-label{
-    font-size:0.68rem;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color: var(--ink-soft);
-    font-weight:700;
-    margin: 0 0 10px;
-  }
-  .app-link{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding: 12px 14px;
-    background: var(--cream-white);
-    border: 1px solid var(--rule);
-    border-radius:8px;
-    text-decoration:none;
-    color: var(--ink);
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .app-link:hover{ border-color: var(--brass); transform: translateY(-1px); }
-  .app-link .app-name{
-    font-family:'Special Elite', monospace;
-    font-size: 0.95rem;
-  }
-  .app-link .app-tag{
-    display:block;
-    font-family:'Inter', sans-serif;
-    font-size: 0.68rem;
-    color: var(--ink-soft);
-    font-weight:500;
-    margin-top:2px;
-  }
-  .app-link .arrow{
-    font-size:1.1rem;
-    color: var(--brass);
-    flex-shrink:0;
-  }
-
-  .contact-us-wrap{
-    display:flex;
-    justify-content:center;
-  }
-  .contact-us-link{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    margin-top: 14px;
-    padding: 7px 14px;
-    border-radius:16px;
-    border: 1.5px solid var(--brass);
-    background: transparent;
-    color: var(--brass-dark);
-    font-family:'Inter', sans-serif;
-    font-size:0.78rem;
-    font-weight:700;
-    text-decoration:none;
-    transition: background 0.15s, color 0.15s;
-  }
-  .contact-us-link:hover{ background: var(--brass); color: var(--on-brass); }
-
-  .save-note{
-    position:fixed;
-    bottom:18px; left:50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: var(--cream-white);
-    padding:8px 16px;
-    border-radius:20px;
-    font-size:0.78rem;
-    opacity:0;
-    transition: opacity 0.25s, transform 0.25s;
-    pointer-events:none;
-  }
-  .save-note.show{ opacity:1; transform: translateX(-50%) translateY(0); }
-  .save-note.error{
-    background: var(--rule-red);
-    pointer-events:auto;
-    cursor:pointer;
-    font-weight:600;
-  }
-
-  .weekday-tag{ display:none; }
-
-  /* ---- Tablet: keep the grid, just make touch targets comfortable ---- */
-  @media (max-width: 900px) and (min-width: 561px){
-    .ledger-page{ max-width: 100%; padding: 0 20px 24px; }
-    .cover-tab{ margin: 0 -20px; }
-    .day-cell{ min-height: 104px; padding: 8px 4px 10px; }
-    .bottle-body{ width: 32px; height: 40px; }
-    .bottle-neck{ width: 13px; }
-    .edit-btn{ width: 22px; height: 22px; font-size: 0.7rem; }
-    .status-label{ font-size: 0.7rem; }
-    .totals-bar{ gap: 22px; }
-  }
-
-  /* ---- Phone: agenda list instead of a cramped 7-column grid ---- */
-  @media (max-width: 560px){
-    body{ padding: 16px 8px 50px; }
-    .ledger-page{ padding: 0 10px 18px; border-radius:0; }
-    .cover-tab{ margin:0 -10px; padding:16px 16px 14px; }
-    .cover-tab h1{ font-size:1.3rem; margin-top: 30px; }
-    .theme-toggle{ width:30px; height:30px; top:12px; right:12px; font-size:0.9rem; }
-    .lang-toggle{ height:26px; padding:0 9px; top:12px; left:12px; font-size:0.68rem; }
-    .account-details{ gap:10px; }
-    .account-details label{ flex:1 1 100%; }
-    .legend{ font-size:0.64rem; gap:8px; }
-
-    .weekday-row{ display:none; }
-    .weekday-tag{
-      display:inline-block;
-      font-size:0.6rem;
-      color: var(--ink-soft);
-      margin-right:6px;
-      text-transform:uppercase;
-    }
-
-    .calendar-grid{ grid-template-columns: 1fr; gap:8px; min-height:auto; }
-    .day-cell.empty{ display:none; }
-
-    .day-cell{
-      flex-direction:row;
-      align-items:center;
-      justify-content:space-between;
-      min-height:auto;
-      padding: 10px 12px;
-      gap:10px;
-    }
-    .date-num{
-      order:1;
-      padding-left:0;
-      font-size:0.85rem;
-      flex:0 0 auto;
-      display:flex;
-      align-items:baseline;
-    }
-    .bottle-wrap{
-      order:2;
-      flex-direction:row;
-      justify-content:flex-start;
-      align-items:center;
-      flex:1 1 auto;
-      padding-top:0;
-      gap:10px;
-      min-height:44px; /* comfortable tap target */
-    }
-    .bottle{ flex-shrink:0; }
-    .edit-btn{
-      order:3;
-      position:static;
-      width:32px; height:32px;
-      font-size:0.8rem;
-      flex-shrink:0;
-    }
-    .edit-row{
-      order:2;
-      flex:1 1 auto;
-      flex-direction:row;
-      align-items:center;
-      margin-top:0;
-      gap:8px;
-    }
-    .edit-row .hint{ display:none; }
-    .edit-row input{ width:64px; }
-
-    .totals-bar{ justify-content:flex-start; gap:16px 20px; }
-    .total-item.grand{ flex:1 1 100%; order:-1; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .calendar-grid, .save-note{ transition:none; }
-  }
-</style>
+  <style>
+    :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#19323a;--muted:#6d7b7d;--line:#e5e7df;--teal:#0f766e;--teal-pale:#dcf3ee;--amber:#c77814;--amber-pale:#fff0d8;--rose:#b95050;--shadow:0 20px 60px #27343a18;--glow:#dff2ed;--card:#fff;--subtle:#fafaf8;--total-a:#e1f5ee;--total-b:#f4fbf8}
+    body.dark-mode{--bg:#142124;--paper:#1c2b2e;--ink:#edf5f3;--muted:#aebfbd;--line:#35484a;--teal:#55c3b4;--teal-pale:#254d4b;--amber:#f1af55;--amber-pale:#4c3b24;--shadow:0 20px 60px #0008;--glow:#1f4947;--card:#223437;--subtle:#1a292c;--total-a:#1c4d49;--total-b:#203b3b}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 0 0,var(--glow) 0,transparent 30rem),var(--bg);font:14px Inter,sans-serif;color:var(--ink);transition:background .25s,color .25s}
+    button,input{font:inherit} button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:28px 20px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}.brand{display:flex;gap:12px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 15px #19323a30}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--teal);font-size:10px;font-weight:700}.brand h1{font:700 25px Fraunces,serif;margin:2px 0 0}.today{color:var(--muted);text-align:right;font-size:12px}.today strong{color:var(--ink);display:block;font-size:13px;margin-bottom:3px}.hero{background:var(--paper);border:1px solid #e9e7de;border-radius:23px;padding:24px 25px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h2{font:600 24px Fraunces,serif;margin:3px 0 7px}.hero p{margin:0;color:var(--muted);line-height:1.55}.month-nav{display:flex;gap:8px;align-items:center;flex:none}.month-nav button,.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:18px}.month-nav button:hover,.icon-btn:hover{border-color:var(--teal);color:var(--teal)}.month-nav span{font:600 clamp(15px,3vw,20px) Inter,sans-serif;min-width:150px;text-align:center}
+    .hero.month-only{justify-content:center;padding:14px 25px}.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.service{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"heading toggle" "fields fields";gap:15px 12px;box-shadow:0 2px 7px #19323a08;transition:border-color .2s,opacity .2s}.service:focus-within{border-color:#8cd9cc;box-shadow:0 0 0 3px #dcf3ee}.service.inactive{opacity:.62;background:#fafaf8}.service-heading{grid-area:heading;display:flex;align-items:center;gap:11px;min-width:0}.service .symbol{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}.service-copy{min-width:0}.milk .symbol{background:var(--teal-pale)}.news .symbol{background:var(--amber-pale)}.cook .symbol{background:#f7e5f1}.maid .symbol{background:#e8edff}.service h3{font-size:14px;margin:0 0 3px}.service p{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.service-fields{grid-area:fields;display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}.service-fields.two-fields{grid-template-columns:1fr 1fr}.service-fields.one-field{grid-template-columns:1fr}.field-label{display:block;font:10px DM Mono,monospace;text-transform:uppercase;letter-spacing:.035em;color:var(--muted);white-space:nowrap}.service input[type=number]{display:block;margin-top:6px;width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 9px;color:var(--ink);font:600 13px Inter,sans-serif}.service input[type=number]:focus{outline:2px solid #8cd9cc;border-color:transparent}.service .track-label{grid-area:toggle;display:flex;gap:7px;align-items:center;color:var(--muted);font:700 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;cursor:pointer}.track-label input{position:absolute;opacity:0;pointer-events:none}.track-label .switch{width:31px;height:18px;border-radius:99px;background:#d9dfda;position:relative;transition:background .2s}.track-label .switch:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 1px 3px #0003;transition:transform .2s}.track-label input:checked + .switch{background:var(--teal)}.track-label input:checked + .switch:after{transform:translateX(13px)}
+    .ledger{background:var(--paper);border:1px solid var(--line);border-radius:23px;overflow:hidden;box-shadow:var(--shadow)}.ledger-head{padding:20px 22px 16px;display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line)}.ledger-head h2{font:600 19px Fraunces,serif;margin:0}.legend{display:flex;gap:15px;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%}.milk-dot{background:var(--teal)}.news-dot{background:var(--amber)}.cook-dot{background:#a3477b}.maid-dot{background:#5064b7}.off-dot{background:#d9dfda}.days{padding:8px 10px 12px;overflow-x:auto}.day{min-width:calc(82px + var(--cols) * 145px);display:grid;grid-template-columns:82px repeat(var(--cols),minmax(145px,1fr));align-items:center;gap:11px;padding:9px 11px;border-radius:13px}.day:hover{background:#fafbf7}.day.today{background:#f1faf7}.date{font-size:12px;color:var(--muted);line-height:1.35}.date b{font-size:15px;color:var(--ink);display:block}.supply{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 7px 6px 9px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:7px}.supply.off{background:#fafaf8;color:#9aa3a1}.supply .info{min-width:0}.supply .name{font-size:11px;font-weight:700;display:block}.supply .detail{font:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.toggle{border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700;color:#fff;background:var(--teal);flex:none}.newspaper .toggle{background:var(--amber)}.cook .toggle{background:#a3477b}.maid .toggle{background:#5064b7}.off .toggle{background:#e6e9e4;color:#697372}.empty{height:63px;display:grid;place-items:center;color:#a5aeaa;font-size:13px}.summary{border-top:1px solid var(--line);background:#fcfcf8;padding:14px}.sum.hidden{display:none}.sum small{display:block;color:var(--muted);margin-bottom:5px}.sum b{font:600 21px Fraunces,serif}.sum em{font-style:normal;color:var(--teal);font:11px DM Mono,monospace}.sum.total{background:linear-gradient(120deg,#e1f5ee,#f4fbf8);border:1px solid #bde5d9;border-radius:15px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}.sum.total small{font-weight:700;color:#30655e;margin:0 0 3px}.sum.total b{color:var(--teal);font:700 30px Fraunces,serif}.sum.total em{color:#4b7770}.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.breakdown .sum{padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff}.breakdown .sum small{font-size:11px;margin-bottom:3px}.breakdown .sum b{font-size:18px}.breakdown .sum em{display:block;margin-top:3px;font-size:10px}.note{margin:15px 3px;color:var(--muted);font-size:12px;line-height:1.5}.note kbd{background:#e6e9e4;border-radius:4px;padding:2px 4px;font:11px DM Mono,monospace;color:#4d5c5d}.site-footer{margin:22px 3px 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.site-footer .footer-label{font:10px DM Mono,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.footer-links{display:flex;gap:10px;flex-wrap:wrap}.footer-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;transition:border-color .2s,color .2s}.footer-link:hover{border-color:var(--teal);color:var(--teal)}
+    .theme-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:17px}.theme-toggle:hover{border-color:var(--teal);color:var(--teal)}.top-actions{display:flex;align-items:center;gap:12px}.service input[type=number],.month-nav button,.breakdown .sum,.supply{background:var(--card)}.service.inactive,.supply.off{background:var(--subtle)}.day:hover{background:var(--subtle)}.day.today{background:var(--teal-pale)}.summary{background:var(--subtle)}.sum.total{background:linear-gradient(120deg,var(--total-a),var(--total-b));border-color:var(--teal-pale)}body.dark-mode .cook .symbol{background:#503549}body.dark-mode .maid .symbol{background:#303c69}body.dark-mode .logo{color:var(--paper)}body.dark-mode .track-label .switch:after{background:#eaf3f1}.supply-actions{display:flex;gap:4px;align-items:center;flex-shrink:0}.edit-milk{width:27px;height:27px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--teal);font-size:14px;line-height:1}.edit-milk:hover{border-color:var(--teal);background:var(--teal-pale)}.editor-backdrop{position:fixed;inset:0;z-index:10;background:#10232688;display:grid;place-items:center;padding:20px}.editor-backdrop[hidden]{display:none}.milk-editor{width:min(360px,100%);border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:21px}.milk-editor h2{font:600 21px Fraunces,serif;margin:0 0 4px}.milk-editor p{color:var(--muted);font-size:12px;margin:0 0 17px}.milk-editor label{display:block;color:var(--muted);font:10px DM Mono,monospace;text-transform:uppercase}.milk-editor input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif}.editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.editor-actions button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);color:var(--ink);font-weight:600}.editor-actions .save-milk{background:var(--teal);border-color:var(--teal);color:#fff}.days{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.day{min-width:calc(82px + var(--cols) * 170px);grid-template-columns:82px repeat(var(--cols),minmax(170px,1fr));scroll-snap-align:start}
+    @media(max-width:650px){.app{padding:18px 12px 44px}.top{align-items:flex-start}.today{display:none}.hero{padding:19px;display:block}.hero h2{font-size:21px}.month-nav{margin-top:17px;justify-content:space-between}.month-nav span{flex:1}.setup{grid-template-columns:1fr;gap:9px;margin:14px 0}.service{padding:14px}.ledger-head{padding:16px}.legend{display:none}.day{min-width:calc(54px + var(--cols) * 130px);grid-template-columns:54px repeat(var(--cols),130px);gap:6px;padding:8px 3px}.date{font-size:10px}.date b{font-size:13px}.supply{padding:5px;min-height:50px;align-items:stretch;flex-direction:column}.supply .detail{font-size:10px}.supply-actions{width:100%}.toggle{padding:5px;flex:1;min-width:0}.edit-milk{flex:none}.summary{padding:10px}.sum.total{padding:15px}.sum.total b{font-size:27px}.breakdown{grid-template-columns:1fr 1fr}.sum b{font-size:18px}}
+  </style>
 </head>
 <body>
-
-<div class="ledger-page">
-  <div class="cover-tab">
-    <button type="button" id="langToggle" class="lang-toggle" aria-label="Switch language"></button>
-    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme"></button>
-    <h1 data-i18n="title">🥛 Milk Ledger</h1>
-    <p class="subtitle" data-i18n="subtitle">Days count themselves — just mark when milk was skipped</p>
-  </div>
-
-  <div class="account-details">
-    <label><span data-i18n="milkman">Milkman</span>
-      <input id="milkmanName" type="text" data-i18n-placeholder="milkmanPlaceholder" placeholder="e.g. Ramesh Bhaiya">
-    </label>
-    <label><span data-i18n="defaultLitresLabel">Default litres/day</span>
-      <input id="defaultLitres" type="number" step="0.5" min="0" placeholder="0.5">
-    </label>
-    <label><span data-i18n="rateLabel">Rate per litre (₹)</span>
-      <input id="ratePerLitre" type="number" step="0.5" min="0" placeholder="60">
-    </label>
-  </div>
-  <p class="default-hint" data-i18n="hint">Every day assumes the default amount automatically. Tap a day to mark "No milk," or use the ✎ icon to set a one-off amount.</p>
-
-  <div class="month-nav">
-    <button id="prevMonth" aria-label="Previous month">◀</button>
-    <div class="month-label" id="monthLabel">—</div>
-    <button id="nextMonth" aria-label="Next month">▶</button>
-  </div>
-
-  <div class="legend">
-    <span><i class="i-default"></i> <span data-i18n="legendDefault">Default</span></span>
-    <span><i class="i-skip"></i> <span data-i18n="legendSkip">No milk</span></span>
-    <span><i class="i-custom"></i> <span data-i18n="legendCustom">Custom amount</span></span>
-  </div>
-
-  <div class="weekday-row" id="weekdayRow"></div>
-
-  <div class="calendar-grid" id="calendarGrid"></div>
-
-  <div class="totals-bar">
-    <div class="total-item">
-      <span class="label" id="daysCountedLabel" data-i18n="countedSoFar">Counted so far</span>
-      <span class="value" id="daysCounted">0 / 0</span>
+<main class="app">
+  <header class="top"><div class="brand"><div class="logo">⌂</div><div><div class="eyebrow">Daily supplies</div><h1>Home Ledger</h1></div></div><div class="top-actions"><div class="today" id="today"></div><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button></div></header>
+  <section class="hero month-only"><div class="month-nav"><button id="prev" aria-label="Previous month">‹</button><span id="month"></span><button id="next" aria-label="Next month">›</button></div></section>
+  <section class="setup" aria-label="Supply preferences">
+    <article class="service milk" data-service="milk"><div class="service-heading"><div class="symbol">🥛</div><div class="service-copy"><h3>Milk delivery</h3><p>Daily default quantity and rate</p></div></div><label class="track-label"><input id="milkEnabled" type="checkbox" checked><span class="switch"></span>Active</label><div class="service-fields two-fields"><label class="field-label">Liters / day<input id="milkQty" type="number" min="0" step="0.5" value="0.5"></label><label class="field-label">₹ / liter<input id="milkRate" type="number" min="0" step="1" value="60"></label></div></article>
+    <article class="service news" data-service="news"><div class="service-heading"><div class="symbol">📰</div><div class="service-copy"><h3>Newspaper</h3><p>One paper delivered each morning</p></div></div><label class="track-label"><input id="newsEnabled" type="checkbox" checked><span class="switch"></span>Active</label><div class="service-fields one-field"><label class="field-label">₹ / day<input id="newsRate" type="number" min="0" step="1" value="6"></label></div></article>
+    <article class="service cook" data-service="cook"><div class="service-heading"><div class="symbol">🥦</div><div class="service-copy"><h3>Cook</h3><p>Mark only the days they were absent</p></div></div><label class="track-label"><input id="cookEnabled" type="checkbox"><span class="switch"></span>Active</label><div class="service-fields one-field"><label class="field-label">₹ / month<input id="cookRate" type="number" min="0" step="1" value="5000"></label></div></article>
+    <article class="service maid" data-service="maid"><div class="service-heading"><div class="symbol">🧹</div><div class="service-copy"><h3>Maid</h3><p>Mark only the days they were absent</p></div></div><label class="track-label"><input id="maidEnabled" type="checkbox"><span class="switch"></span>Active</label><div class="service-fields one-field"><label class="field-label">₹ / month<input id="maidRate" type="number" min="0" step="1" value="3500"></label></div></article>
+  </section>
+  <section class="ledger"><div class="ledger-head"><h2>Daily service log</h2><div class="legend"><span><i class="dot milk-dot"></i>Milk</span><span><i class="dot news-dot"></i>Newspaper</span><span><i class="dot cook-dot"></i>Cook</span><span><i class="dot maid-dot"></i>Maid</span><span><i class="dot off-dot"></i>No delivery / Absent</span></div></div><div class="days" id="days"></div><div class="summary"><div class="breakdown"><div class="sum" data-service="milk"><small>Milk this month</small><b id="milkTotal">—</b><em id="milkMeta"></em></div><div class="sum" data-service="news"><small>Newspaper</small><b id="newsTotal">—</b><em id="newsMeta"></em></div><div class="sum" data-service="cook"><small>Cook</small><b id="cookTotal">—</b><em id="cookMeta"></em></div><div class="sum" data-service="maid"><small>Maid</small><b id="maidTotal">—</b><em id="maidMeta"></em></div></div><div class="sum total"><div><small>Total</small><b id="grandTotal">—</b></div></div></div></section>
+  <p class="note">Tip: Use <kbd>No delivery or Absent</kbd> only for missed days — your totals update instantly and stay saved in this browser.</p>
+  <footer class="site-footer">
+    <span class="footer-label">More from us</span>
+    <div class="footer-links">
+      <a class="footer-link" href="https://hinducalendar2026.netlify.app/" target="_blank" rel="noopener noreferrer">🪔 Our Apps</a>
+      <a class="footer-link" href="mailto:k.mrashish28ak@gmail.com?subject=Feedback">✉️ Contact Us</a>
     </div>
-    <div class="total-item">
-      <span class="label" data-i18n="noMilkDaysLabel">No-milk days</span>
-      <span class="value" id="skipCount">0</span>
-    </div>
-    <div class="total-item">
-      <span class="label" data-i18n="totalLitresLabel">Total litres</span>
-      <span class="value" id="totalLitres">0.0 L</span>
-    </div>
-    <div class="total-item grand">
-      <span class="label" id="totalAmountLabel" data-i18n="amountPayable">Amount payable</span>
-      <span class="value" id="totalAmount">₹0</span>
-    </div>
-    <label class="paid-toggle" id="paidToggleLabel">
-      <input type="checkbox" id="paidCheckbox"> <span data-i18n="markedPaid">Marked paid</span>
-    </label>
-  </div>
+  </footer>
+</main>
+<div class="editor-backdrop" id="milkEditor" hidden role="dialog" aria-modal="true" aria-labelledby="milkEditorTitle"><form class="milk-editor" id="milkEditorForm"><h2 id="milkEditorTitle">Edit milk quantity</h2><p id="milkEditorDate"></p><label>Liters<input id="milkEditorInput" type="number" min="0" step="0.5" required></label><div class="editor-actions"><button type="button" id="cancelMilkEdit">Cancel</button><button class="save-milk" type="submit">Save quantity</button></div></form></div>
+<script>
+  const $=s=>document.querySelector(s), daysEl=$('#days'), now=new Date(); let cursor=new Date(now.getFullYear(),now.getMonth(),1);
+  let store=JSON.parse(localStorage.getItem('home-ledger-v1')||'{}');
+  const key=()=>`${cursor.getFullYear()}-${cursor.getMonth()}`;
+  const settings=()=>({milkQty:+$('#milkQty').value||0,milkRate:+$('#milkRate').value||0,newsRate:+$('#newsRate').value||0,cookRate:+$('#cookRate').value||0,maidRate:+$('#maidRate').value||0,milkEnabled:$('#milkEnabled').checked,newsEnabled:$('#newsEnabled').checked,cookEnabled:$('#cookEnabled').checked,maidEnabled:$('#maidEnabled').checked,newsDaily:true,theme:document.body.classList.contains('dark-mode')?'dark':'light'});
+  function applyTheme(theme){const dark=theme==='dark';document.body.classList.toggle('dark-mode',dark);$('#themeToggle').textContent=dark?'☀':'☾';$('#themeToggle').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')}
+  function save(){localStorage.setItem('home-ledger-v1',JSON.stringify(store));}
+  function daysCount(){const total=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate(); if(cursor.getFullYear()===now.getFullYear()&&cursor.getMonth()===now.getMonth())return now.getDate(); if(cursor>now)return 0; return total}
+  function dateText(d){return new Date(cursor.getFullYear(),cursor.getMonth(),d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+  function toggle(d,type){const data=store[key()]||{};data[d]=data[d]||{};data[d][type]=!data[d][type];store[key()]=data;save();render()}
+  let editingMilkDay=null;
+  function editMilk(day){const data=store[key()]||{},entry=data[day]||{},current=entry.milk?0:(entry.milkQty??settings().milkQty);editingMilkDay=day;$('#milkEditorDate').textContent=dateText(day);$('#milkEditorInput').value=current;$('#milkEditor').hidden=false;setTimeout(()=>$('#milkEditorInput').focus(),0)}
+  function closeMilkEditor(){editingMilkDay=null;$('#milkEditor').hidden=true}
+  function saveMilkEdit(){if(editingMilkDay===null)return;const value=Math.max(0,Math.round((parseFloat($('#milkEditorInput').value)||0)*2)/2),data=store[key()]||{},entry=data[editingMilkDay]||{};data[editingMilkDay]=entry;if(value===0){entry.milk=true;delete entry.milkQty}else{entry.milk=false;entry.milkQty=value}store[key()]=data;save();closeMilkEditor();render()}
+  function render(){const s=settings(), totalDays=daysCount(), data=store[key()]||{}, monthName=cursor.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('#month').textContent=monthName;daysEl.innerHTML='';
+    const active=['milk','news','cook','maid'].filter(type=>s[type+'Enabled']);document.querySelectorAll('.service').forEach(card=>card.classList.toggle('inactive',!s[card.dataset.service+'Enabled']));document.querySelectorAll('.sum[data-service]').forEach(card=>card.classList.toggle('hidden',!s[card.dataset.service+'Enabled']));
+    if(!active.length){daysEl.innerHTML='<div class="empty">Choose one or more services above to start your daily ledger.</div>'} else if(!totalDays){daysEl.innerHTML='<div class="empty">This month has not started yet.</div>'} for(let d=1;d<=totalDays&&active.length;d++){let row=document.createElement('div'), e=data[d]||{}, isToday=cursor.getFullYear()==now.getFullYear()&&cursor.getMonth()==now.getMonth()&&d==now.getDate();row.className='day'+(isToday?' today':'');row.style.setProperty('--cols',active.length);const milkValue=e.milk?0:(e.milkQty??s.milkQty),details={milk:`🥛 ${milkValue.toFixed(1)} L${e.milkQty!=null?' · custom':''}`,news:'📰 Daily paper',cook:'🥦 Home cooking',maid:'🧹 Housekeeping'};row.innerHTML=`<div class="date"><b>${d}</b>${dateText(d).split(',')[0]}</div>${active.map(type=>supply(type,e[type],details[type],d)).join('')}`;daysEl.append(row)}
+    const missed=t=>Object.values(data).filter(x=>x[t]).length, missedMilk=missed('milk'), missedNews=missed('news'), missedCook=missed('cook'), missedMaid=missed('maid'), milkDays=totalDays-missedMilk, newsDays=totalDays-missedNews, cookDays=totalDays-missedCook, maidDays=totalDays-missedMaid, milkLiters=Array.from({length:totalDays},(_,i)=>{const entry=data[i+1]||{};return entry.milk?0:(entry.milkQty??s.milkQty)}).reduce((sum,value)=>sum+value,0), monthDays=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate(), milk=s.milkEnabled?milkLiters*s.milkRate:0, monthly=(days,rate)=>monthDays?days/monthDays*rate:0, newspaper=s.newsEnabled?newsDays*s.newsRate:0, cook=s.cookEnabled?monthly(cookDays,s.cookRate):0, maid=s.maidEnabled?monthly(maidDays,s.maidRate):0, total=milk+newspaper+cook+maid;$('#milkTotal').textContent=`₹${Math.round(milk)}`;$('#milkMeta').textContent=`${milkDays} delivered · ${milkLiters.toFixed(1)} L`;$('#newsTotal').textContent=`₹${Math.round(newspaper)}`;$('#newsMeta').textContent=`${newsDays} delivered · ₹${s.newsRate}/day`;$('#cookTotal').textContent=`₹${Math.round(cook)}`;$('#cookMeta').textContent=`${cookDays} worked · ${missedCook} absent`;$('#maidTotal').textContent=`₹${Math.round(maid)}`;$('#maidMeta').textContent=`${maidDays} worked · ${missedMaid} absent`;$('#grandTotal').textContent=`₹${Math.round(total)}`;
+  }
+  function supply(type,off,detail,day){const title={milk:'Milk',news:'Newspaper',cook:'Cook',maid:'Maid'}[type],edit=type==='milk'?`<button class="edit-milk" type="button" title="Edit milk quantity" aria-label="Edit milk quantity" data-edit-milk="${day}">✎</button>`:'';return `<div class="supply ${type==='news'?'newspaper':type} ${off?'off':''}"><div class="info"><span class="name">${title}</span><span class="detail">${off?(type==='milk'||type==='news'?'No delivery':'Absent'):detail}</span></div><div class="supply-actions">${edit}<button class="toggle" onclick="toggle(${day},'${type}')">${off?'Restore':'Present'}</button></div></div>`}
+  applyTheme(store.settings?.theme||'light');
+  if(store.settings){if(!store.settings.newsDaily){store.settings.newsRate=6;store.settings.newsDaily=true;save()}$('#milkQty').value=store.settings.milkQty;$('#milkRate').value=store.settings.milkRate;$('#newsRate').value=store.settings.newsRate;if(store.settings.cookRate!=null)$('#cookRate').value=store.settings.cookRate;if(store.settings.maidRate!=null)$('#maidRate').value=store.settings.maidRate;['milk','news','cook','maid'].forEach(type=>{if(store.settings[type+'Enabled']!=null)$('#'+type+'Enabled').checked=store.settings[type+'Enabled']})}
+  daysEl.addEventListener('click',event=>{const button=event.target.closest('[data-edit-milk]');if(button)editMilk(+button.dataset.editMilk)});$('#milkEditorForm').addEventListener('submit',event=>{event.preventDefault();saveMilkEdit()});$('#cancelMilkEdit').onclick=closeMilkEditor;$('#milkEditor').addEventListener('click',event=>{if(event.target.id==='milkEditor')closeMilkEditor()});['milkQty','milkRate','newsRate','cookRate','maidRate','milkEnabled','newsEnabled','cookEnabled','maidEnabled'].forEach(id=>$('#'+id).addEventListener('input',()=>{store.settings=settings();save();render()}));$('#themeToggle').onclick=()=>{applyTheme(document.body.classList.contains('dark-mode')?'light':'dark');store.settings=settings();save()};$('#prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);render()};$('#next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);render()};$('#today').innerHTML=`<strong>${now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</strong>Today`;render();
+</script>
 
-  <div class="our-apps">
-    <p class="section-label" data-i18n="ourApps">Our Apps</p>
-    <a class="app-link" href="https://hinducalendar2026.netlify.app" target="_blank" rel="noopener noreferrer">
-      <span>
-        <span class="app-name" data-i18n="hinduCalName">🪔 Hindu Calendar 2026</span>
-        <span class="app-tag" data-i18n="hinduCalTag">Festivals, Ekadashi &amp; Panchang for the year</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-  </div>
+<!--
+  Hidden visit counter — not shown anywhere in the UI on purpose.
+  Numbers are readable via DevTools:
+    • Elements tab  -> <html> tag's data-total-hits / data-total-unique-users /
+                        data-weekly-hits / data-weekly-unique-users attributes
+    • Console tab   -> a single labeled "[site stats]" log per page load
 
-  <div class="contact-us-wrap">
-    <a class="contact-us-link" href="mailto:k.mrashish28ak@gmail.com?subject=Feedback" data-i18n="contactUs">✉️ Contact Us</a>
-  </div>
-</div>
+  Uses CounterAPI's free, no-signup V1 endpoint (https://counterapi.dev).
+  "Unique" = unique browser (deduped via a localStorage flag), not a verified
+  person — same person on two devices counts twice, clearing site data resets
+  it. Some ad-blockers may block requests to counter APIs, which will quietly
+  undercount rather than error.
 
-<div class="save-note" id="saveNote">Saved</div>
-
+  CA_NAMESPACE below only needs to be reasonably unique to you — V1 counters
+  are public, so anyone who guesses the exact namespace+name could read or
+  bump it too. Change it to something only you'd know if that matters to you.
+-->
 <script>
 (function(){
-  const CURRENCY = '₹';
-  const BOTTLE_MAX = 2; // litres at which the bottle visually reads "full"
+  const CA_NAMESPACE = 'home-supply-ledger-ashish2026';
+  const CA_BASE = 'https://api.counterapi.dev/v1';
 
-  const today = new Date();
-  let viewYear = today.getFullYear();
-  let viewMonth = today.getMonth(); // 0-indexed
-  let monthData = { days:{}, paid:false };
-  let settings = { rate:60, milkmanName:'', defaultLitres:0.5 };
-  let saveTimer = null;
-
-  const grid = document.getElementById('calendarGrid');
-  const monthLabel = document.getElementById('monthLabel');
-  const daysCountedEl = document.getElementById('daysCounted');
-  const skipCountEl = document.getElementById('skipCount');
-  const totalLitresEl = document.getElementById('totalLitres');
-  const totalAmountEl = document.getElementById('totalAmount');
-  const paidCheckbox = document.getElementById('paidCheckbox');
-  const paidLabel = document.getElementById('paidToggleLabel');
-  const milkmanInput = document.getElementById('milkmanName');
-  const rateInput = document.getElementById('ratePerLitre');
-  const defaultLitresInput = document.getElementById('defaultLitres');
-  const saveNote = document.getElementById('saveNote');
-
-  // window.storage only exists inside Claude.ai's artifact viewer. When this
-  // file is self-hosted elsewhere, that API isn't present on the page, so
-  // every save/load call fails. This polyfill makes the same calls work
-  // using the browser's own localStorage instead — only installed if
-  // window.storage isn't already provided by the Claude.ai environment.
-  if (!window.storage){
-    const LS_PREFIX = 'milkledger::';
-    function lsKey(key, shared){ return LS_PREFIX + (shared ? 'shared:' : 'personal:') + key; }
-    window.storage = {
-      async get(key, shared){
-        const raw = localStorage.getItem(lsKey(key, shared));
-        if (raw === null) throw new Error('Key not found: ' + key);
-        return { key, value: raw, shared: !!shared };
-      },
-      async set(key, value, shared){
-        localStorage.setItem(lsKey(key, shared), value);
-        return { key, value, shared: !!shared };
-      },
-      async delete(key, shared){
-        localStorage.removeItem(lsKey(key, shared));
-        return { key, deleted: true, shared: !!shared };
-      },
-      async list(prefix, shared){
-        const wantPrefix = LS_PREFIX + (shared ? 'shared:' : 'personal:') + (prefix || '');
-        const keys = [];
-        for (let i = 0; i < localStorage.length; i++){
-          const k = localStorage.key(i);
-          if (k && k.startsWith(wantPrefix)) keys.push(k.slice(LS_PREFIX.length + (shared ? 7 : 9)));
-        }
-        return { keys, prefix, shared: !!shared };
-      }
-    };
+  function isoWeekKey(date = new Date()){
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
   }
 
-  const STRINGS = {
-    en: {
-      title: "🥛 Milk Ledger",
-      subtitle: "Days count themselves — just mark when milk was skipped",
-      milkman: "Milkman",
-      milkmanPlaceholder: "e.g. Ramesh Bhaiya",
-      defaultLitresLabel: "Default litres/day",
-      rateLabel: "Rate per litre (₹)",
-      hint: 'Every day assumes the default amount automatically. Tap a day to mark "No milk," or use the ✎ icon to set a one-off amount.',
-      legendDefault: "Default",
-      legendSkip: "No milk",
-      legendCustom: "Custom amount",
-      weekdays: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
-      months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
-      countedSoFar: "Counted so far",
-      projectedDaysLabel: "Projected days",
-      noMilkDaysLabel: "No-milk days",
-      totalLitresLabel: "Total litres",
-      amountPayable: "Amount payable",
-      projectedAmountLabel: "Projected amount",
-      markedPaid: "Marked paid",
-      saved: "Saved",
-      saveError: "Could not save — tap to retry",
-      noMilkStatus: "No milk",
-      litresUnit: "L",
-      editHint: "litres, Enter to save",
-      ourApps: "Our Apps",
-      hinduCalName: "🪔 Hindu Calendar 2026",
-      hinduCalTag: "Festivals, Ekadashi & Panchang for the year",
-      langButton: "हिंदी",
-      contactUs: "✉️ Contact Us"
-    },
-    hi: {
-      title: "🥛 दूध का हिसाब",
-      subtitle: "हर दिन अपने आप गिना जाता है — बस बताएं जब दूध नहीं आया",
-      milkman: "दूधवाला",
-      milkmanPlaceholder: "जैसे रमेश भैया",
-      defaultLitresLabel: "प्रतिदिन डिफ़ॉल्ट लीटर",
-      rateLabel: "प्रति लीटर दर (₹)",
-      hint: 'हर दिन अपने आप डिफ़ॉल्ट मात्रा मान ली जाती है। अगर दूध नहीं आया तो उस दिन को टैप करें, या ✎ आइकन से उस दिन की अलग मात्रा तय करें।',
-      legendDefault: "डिफ़ॉल्ट",
-      legendSkip: "दूध नहीं",
-      legendCustom: "कस्टम मात्रा",
-      weekdays: ["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],
-      months: ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
-      countedSoFar: "अब तक गिने गए",
-      projectedDaysLabel: "अनुमानित दिन",
-      noMilkDaysLabel: "दूध न आने वाले दिन",
-      totalLitresLabel: "कुल लीटर",
-      amountPayable: "देय राशि",
-      projectedAmountLabel: "अनुमानित राशि",
-      markedPaid: "भुगतान हो गया",
-      saved: "सेव हो गया",
-      saveError: "सेव नहीं हुआ — फिर कोशिश करें",
-      noMilkStatus: "दूध नहीं",
-      litresUnit: "ली",
-      editHint: "लीटर, Enter दबाएं",
-      ourApps: "हमारे ऐप्स",
-      hinduCalName: "🪔 हिंदू कैलेंडर 2026",
-      hinduCalTag: "त्योहार, एकादशी और पंचांग",
-      langButton: "EN",
-      contactUs: "✉️ संपर्क करें"
-    }
-  };
-
-  function t(key){
-    const lang = settings.lang || 'en';
-    return (STRINGS[lang] && STRINGS[lang][key] !== undefined) ? STRINGS[lang][key] : STRINGS.en[key];
+  async function caUp(name){
+    const res = await fetch(`${CA_BASE}/${CA_NAMESPACE}/${encodeURIComponent(name)}/up`);
+    if (!res.ok) throw new Error('counter up failed: ' + name);
+    return (await res.json()).count;
+  }
+  async function caGet(name){
+    const res = await fetch(`${CA_BASE}/${CA_NAMESPACE}/${encodeURIComponent(name)}/`);
+    if (!res.ok) throw new Error('counter get failed: ' + name);
+    return (await res.json()).count;
   }
 
-  function applyLanguage(){
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      el.textContent = t(el.getAttribute('data-i18n'));
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
-    });
-    document.documentElement.lang = (settings.lang === 'hi') ? 'hi' : 'en';
-
-    const weekdayRow = document.getElementById('weekdayRow');
-    weekdayRow.innerHTML = t('weekdays').map(w => `<div>${w}</div>`).join('');
-
-    langToggleBtn.textContent = t('langButton');
-    langToggleBtn.title = (settings.lang === 'hi') ? 'Switch to English' : 'हिंदी में बदलें';
-  }
-
-  const langToggleBtn = document.getElementById('langToggle');
-  langToggleBtn.addEventListener('click', () => {
-    settings.lang = (settings.lang === 'hi') ? 'en' : 'hi';
-    applyLanguage();
-    if (typeof renderCalendar === 'function') renderCalendar();
-    saveSettings();
-  });
-  const themeToggleBtn = document.getElementById('themeToggle');
-
-  // Theme has three modes: 'auto' (follows device clock, dark 7pm–6am),
-  // 'light' and 'dark' (manual, user-forced). The choice is remembered
-  // in settings so it persists across sessions.
-  function isNightByClock(){
-    const hour = new Date().getHours();
-    return hour >= 19 || hour < 6;
-  }
-
-  function applyTheme(){
-    const mode = settings.themeMode || 'auto';
-    const isDark = mode === 'dark' || (mode === 'auto' && isNightByClock());
-    document.body.classList.toggle('dark-mode', isDark);
-
-    if (mode === 'auto'){
-      themeToggleBtn.textContent = isDark ? '🌗' : '🌗';
-      themeToggleBtn.title = `Theme: Auto (currently ${isDark ? 'dark' : 'light'}) — tap to force light`;
-    } else if (mode === 'light'){
-      themeToggleBtn.textContent = '☀️';
-      themeToggleBtn.title = 'Theme: Light (forced) — tap to force dark';
-    } else {
-      themeToggleBtn.textContent = '🌙';
-      themeToggleBtn.title = 'Theme: Dark (forced) — tap to return to Auto';
-    }
-  }
-
-  themeToggleBtn.addEventListener('click', () => {
-    const mode = settings.themeMode || 'auto';
-    settings.themeMode = mode === 'auto' ? 'light' : (mode === 'light' ? 'dark' : 'auto');
-    applyTheme();
-    saveSettings();
-  });
-
-  // Re-check the clock periodically in case the page is left open across
-  // sunset/sunrise while in Auto mode.
-  setInterval(() => { if ((settings.themeMode || 'auto') === 'auto') applyTheme(); }, 5 * 60 * 1000);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && (settings.themeMode || 'auto') === 'auto') applyTheme();
-  });
-
-  function monthKey(y, m){
-    return `milk:${y}-${String(m+1).padStart(2,'0')}`;
-  }
-
-  function flashSaved(){
-    saveNote.classList.remove('error');
-    saveNote.textContent = t('saved');
-    saveNote.onclick = null;
-    saveNote.classList.add('show');
-    clearTimeout(flashSaved._t);
-    flashSaved._t = setTimeout(()=> saveNote.classList.remove('show'), 1100);
-  }
-
-  function flashError(retryFn){
-    clearTimeout(flashSaved._t);
-    saveNote.textContent = t('saveError');
-    saveNote.classList.add('show', 'error');
-    saveNote.onclick = () => { saveNote.classList.remove('show'); retryFn(); };
-  }
-
-  async function withRetry(fn, attempts = 3, delayMs = 600){
-    let lastErr;
-    for (let i = 0; i < attempts; i++){
-      try{ return await fn(); }
-      catch(e){
-        lastErr = e;
-        if (i < attempts - 1) await new Promise(r => setTimeout(r, delayMs * (i + 1)));
-      }
-    }
-    throw lastErr;
-  }
-
-  async function loadSettings(){
+  (async function trackVisit(){
     try{
-      const res = await withRetry(() => window.storage.get('settings', false), 2, 500);
-      const parsed = res ? JSON.parse(res.value) : {};
-      settings = {
-        rate: parsed.rate ?? 60,
-        milkmanName: parsed.milkmanName ?? '',
-        defaultLitres: parsed.defaultLitres ?? 0.5,
-        themeMode: parsed.themeMode ?? 'auto',
-        lang: parsed.lang ?? 'en'
-      };
-    }catch(e){
-      settings = { rate:60, milkmanName:'', defaultLitres:0.5, themeMode:'auto', lang:'en' };
+      const weekKey = isoWeekKey();
+      const everFlag = 'hsl_ever_seen';
+      const weekFlag = `hsl_seen_${weekKey}`;
+      const isFirstEver = !localStorage.getItem(everFlag);
+      const isFirstThisWeek = !localStorage.getItem(weekFlag);
+
+      const [totalHits, weeklyHits] = await Promise.all([
+        caUp('total-hits'),
+        caUp(`hits-${weekKey}`)
+      ]);
+      const totalUniqueUsers = isFirstEver ? await caUp('unique-users') : await caGet('unique-users');
+      const weeklyUniqueUsers = isFirstThisWeek ? await caUp(`unique-${weekKey}`) : await caGet(`unique-${weekKey}`);
+
+      if (isFirstEver) localStorage.setItem(everFlag, '1');
+      if (isFirstThisWeek) localStorage.setItem(weekFlag, '1');
+
+      const html = document.documentElement;
+      html.dataset.statsWeek = weekKey;
+      html.dataset.totalHits = totalHits;
+      html.dataset.totalUniqueUsers = totalUniqueUsers;
+      html.dataset.weeklyHits = weeklyHits;
+      html.dataset.weeklyUniqueUsers = weeklyUniqueUsers;
+
+      console.log('%c[site stats — hidden from UI]', 'color:#0f766e;font-weight:700', {
+        week: weekKey, totalHits, totalUniqueUsers, weeklyHits, weeklyUniqueUsers
+      });
+    }catch(err){
+      console.warn('[site stats] tracking unavailable this load', err);
     }
-    milkmanInput.value = settings.milkmanName || '';
-    rateInput.value = settings.rate;
-    defaultLitresInput.value = settings.defaultLitres;
-    applyLanguage();
-    applyTheme();
-  }
-
-  async function saveSettings(){
-    try{
-      await withRetry(() => window.storage.set('settings', JSON.stringify(settings), false));
-      flashSaved();
-    }catch(e){
-      console.error('Could not save settings', e);
-      flashError(saveSettings);
-    }
-  }
-
-  // Migrates old-format entries (plain numbers from the previous version)
-  // into the new { type, value } shape so existing data isn't lost.
-  function migrateDays(days){
-    const out = {};
-    Object.keys(days || {}).forEach(k => {
-      const v = days[k];
-      if (typeof v === 'number'){
-        out[k] = v === 0 ? { type:'skip' } : { type:'custom', value:v };
-      } else if (v && typeof v === 'object'){
-        out[k] = v;
-      }
-    });
-    return out;
-  }
-
-  async function loadMonth(y, m){
-    try{
-      const res = await withRetry(() => window.storage.get(monthKey(y,m), false), 2, 500);
-      const parsed = res ? JSON.parse(res.value) : { days:{}, paid:false };
-      monthData = { days: migrateDays(parsed.days), paid: !!parsed.paid };
-    }catch(e){
-      monthData = { days:{}, paid:false };
-    }
-  }
-
-  async function saveMonth(){
-    const y = viewYear, m = viewMonth;
-    const snapshot = JSON.stringify(monthData);
-    try{
-      await withRetry(() => window.storage.set(monthKey(y, m), snapshot, false));
-      flashSaved();
-    }catch(e){
-      console.error('Could not save month data', e);
-      flashError(() => { if (viewYear === y && viewMonth === m) saveMonth(); });
-    }
-  }
-
-  function scheduleSave(){
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveMonth, 300);
-  }
-
-  function isFutureMonthView(){
-    return viewYear > today.getFullYear() ||
-      (viewYear === today.getFullYear() && viewMonth > today.getMonth());
-  }
-
-  function elapsedDaysInView(){
-    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-    if (viewYear < today.getFullYear() || (viewYear === today.getFullYear() && viewMonth < today.getMonth())){
-      return daysInMonth; // fully past month — everything already happened
-    }
-    if (viewYear === today.getFullYear() && viewMonth === today.getMonth()){
-      return today.getDate(); // running total, up to today
-    }
-    return daysInMonth; // future month — project the whole month using the default
-  }
-
-  function effectiveLitres(day){
-    const entry = monthData.days[day];
-    if (!entry) return settings.defaultLitres;
-    if (entry.type === 'skip') return 0;
-    if (entry.type === 'custom') return entry.value;
-    return settings.defaultLitres;
-  }
-
-  function updateTotals(){
-    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-    const elapsed = elapsedDaysInView();
-
-    let totalLitres = 0;
-    let skipCount = 0;
-    for (let d = 1; d <= elapsed; d++){
-      totalLitres += effectiveLitres(d);
-      const entry = monthData.days[d];
-      if (entry && entry.type === 'skip') skipCount++;
-    }
-    const totalAmount = totalLitres * (parseFloat(settings.rate) || 0);
-
-    daysCountedEl.textContent = `${elapsed} / ${daysInMonth}`;
-    skipCountEl.textContent = skipCount;
-    totalLitresEl.textContent = `${totalLitres.toFixed(1)} L`;
-    totalAmountEl.textContent = `${CURRENCY}${totalAmount.toFixed(0)}`;
-
-    const daysLabel = document.querySelector('#daysCounted').previousElementSibling;
-    const amountLabel = document.querySelector('#totalAmount').previousElementSibling;
-    if (isFutureMonthView()){
-      daysLabel.textContent = t('projectedDaysLabel');
-      amountLabel.textContent = t('projectedAmountLabel');
-    } else {
-      daysLabel.textContent = t('countedSoFar');
-      amountLabel.textContent = t('amountPayable');
-    }
-
-    paidCheckbox.checked = !!monthData.paid;
-    paidLabel.classList.toggle('is-paid', !!monthData.paid);
-  }
-
-  function cellStatusClass(day){
-    const entry = monthData.days[day];
-    if (entry && entry.type === 'skip') return 'skip';
-    if (entry && entry.type === 'custom') return 'custom';
-    return 'default';
-  }
-
-  function refreshCellVisual(cell, day){
-    const status = cellStatusClass(day);
-    cell.classList.remove('skip', 'custom');
-    if (status === 'skip') cell.classList.add('skip');
-    if (status === 'custom') cell.classList.add('custom');
-
-    const litres = effectiveLitres(day);
-    const fill = cell.querySelector('.bottle-fill');
-    const label = cell.querySelector('.status-label');
-    const pct = Math.min(1, litres / BOTTLE_MAX) * 100;
-    fill.style.height = pct + '%';
-
-    if (status === 'skip') label.textContent = t('noMilkStatus');
-    else if (status === 'custom') label.textContent = `${litres} ${t('litresUnit')}`;
-    else label.textContent = `${settings.defaultLitres} ${t('litresUnit')}`;
-  }
-
-  function toggleSkip(day){
-    const entry = monthData.days[day];
-    if (entry && entry.type === 'skip'){
-      delete monthData.days[day]; // back to default
-    } else {
-      monthData.days[day] = { type:'skip' };
-    }
-    scheduleSave();
-    updateTotals();
-    const cell = grid.querySelector(`[data-day="${day}"]`);
-    if (cell) refreshCellVisual(cell, day);
-  }
-
-  function commitCustom(day, rawValue){
-    let value = Math.max(0, Math.round((parseFloat(rawValue) || 0) * 2) / 2);
-    if (value === settings.defaultLitres){
-      delete monthData.days[day];
-    } else if (value === 0){
-      monthData.days[day] = { type:'skip' };
-    } else {
-      monthData.days[day] = { type:'custom', value };
-    }
-    scheduleSave();
-    updateTotals();
-    const cell = grid.querySelector(`[data-day="${day}"]`);
-    if (cell){
-      cell.classList.remove('editing');
-      refreshCellVisual(cell, day);
-    }
-  }
-
-  function buildDayCell(day, isToday, isFuture){
-    const cell = document.createElement('div');
-    cell.className = 'day-cell' + (isToday ? ' today' : '') + (isFuture ? ' future' : '');
-    cell.dataset.day = day;
-
-    cell.innerHTML = `
-      <div class="date-num"><span class="weekday-tag">${t('weekdays')[new Date(viewYear, viewMonth, day).getDay()]}</span>${day}</div>
-      <button type="button" class="edit-btn" aria-label="Set custom amount for day ${day}">✎</button>
-      <div class="bottle-wrap" tabindex="0" role="button" aria-label="Day ${day}, tap to toggle no-milk">
-        <div class="bottle">
-          <div class="bottle-neck"></div>
-          <div class="bottle-body"><div class="bottle-fill"></div></div>
-        </div>
-        <div class="status-label"></div>
-      </div>
-      <div class="edit-row">
-        <input type="number" class="custom-input" step="0.5" min="0" aria-label="Custom litres for day ${day}">
-        <span class="hint">${t('editHint')}</span>
-      </div>
-    `;
-
-    const bottleWrap = cell.querySelector('.bottle-wrap');
-    const editBtn = cell.querySelector('.edit-btn');
-    const customInput = cell.querySelector('.custom-input');
-
-    bottleWrap.addEventListener('click', () => toggleSkip(day));
-    bottleWrap.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleSkip(day); }
-    });
-
-    editBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isEditing = cell.classList.toggle('editing');
-      if (isEditing){
-        customInput.value = effectiveLitres(day);
-        customInput.focus();
-        customInput.select();
-      }
-    });
-
-    customInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') customInput.blur();
-      if (e.key === 'Escape'){ cell.classList.remove('editing'); }
-    });
-    customInput.addEventListener('blur', () => {
-      if (cell.classList.contains('editing')) commitCustom(day, customInput.value);
-    });
-
-    refreshCellVisual(cell, day);
-    return cell;
-  }
-
-  function renderCalendar(){
-    grid.innerHTML = '';
-    const firstDayIndex = new Date(viewYear, viewMonth, 1).getDay();
-    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-    const elapsed = elapsedDaysInView();
-
-    for (let i = 0; i < firstDayIndex; i++){
-      const empty = document.createElement('div');
-      empty.className = 'day-cell empty';
-      grid.appendChild(empty);
-    }
-
-    for (let d = 1; d <= daysInMonth; d++){
-      const isToday = (viewYear === today.getFullYear() && viewMonth === today.getMonth() && d === today.getDate());
-      const isFuture = d > elapsed;
-      grid.appendChild(buildDayCell(d, isToday, isFuture));
-    }
-
-    monthLabel.textContent = `${t('months')[viewMonth]} ${viewYear}`;
-    updateTotals();
-  }
-
-  async function goToMonth(y, m){
-    grid.classList.add('loading');
-    viewYear = y;
-    viewMonth = m;
-    await loadMonth(viewYear, viewMonth);
-    renderCalendar();
-    grid.classList.remove('loading');
-  }
-
-  document.getElementById('prevMonth').addEventListener('click', () => {
-    let m = viewMonth - 1, y = viewYear;
-    if (m < 0){ m = 11; y--; }
-    goToMonth(y, m);
-  });
-  document.getElementById('nextMonth').addEventListener('click', () => {
-    let m = viewMonth + 1, y = viewYear;
-    if (m > 11){ m = 0; y++; }
-    goToMonth(y, m);
-  });
-
-  paidCheckbox.addEventListener('change', () => {
-    monthData.paid = paidCheckbox.checked;
-    paidLabel.classList.toggle('is-paid', monthData.paid);
-    scheduleSave();
-  });
-
-  milkmanInput.addEventListener('change', () => {
-    settings.milkmanName = milkmanInput.value.trim();
-    saveSettings();
-  });
-  rateInput.addEventListener('change', () => {
-    settings.rate = parseFloat(rateInput.value) || 0;
-    saveSettings();
-    updateTotals();
-  });
-  defaultLitresInput.addEventListener('change', () => {
-    settings.defaultLitres = parseFloat(defaultLitresInput.value) || 0;
-    saveSettings();
-    renderCalendar(); // default affects every non-overridden cell's shown amount
-  });
-
-  (async function init(){
-    grid.classList.add('loading');
-    await loadSettings();
-    await loadMonth(viewYear, viewMonth);
-    renderCalendar();
-    grid.classList.remove('loading');
   })();
 })();
 </script>
-
-</body>
-</html>
+</body></html>
