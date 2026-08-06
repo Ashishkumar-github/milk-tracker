@@ -3,128 +3,411 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Home Ledger — Milk & Newspaper</title>
+  <title>Home Ledger — Daily Supplies Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!--icon-->
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
 
+  <!-- Primary Meta Tags -->
+  <title>Milk Ledger — Daily Milk Tracker & Monthly Bill Calculator</title>
+  <meta name="title" content="Milk Ledger — Daily Milk Tracker & Monthly Bill Calculator">
+  <meta name="description" content="Free online milk ledger and daily delivery tracker. Track skipped days, calculate monthly milk bills automatically, and manage daily milk consumption online.">
+  <meta name="keywords" content="milk ledger, milk tracker, daily milk delivery tracker, milk bill calculator, milk tally online">
+  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://dailymilktracker.netlify.app/">
 
-<!-- Primary Meta Tags -->
-<title>Milk Ledger — Daily Milk Tracker & Monthly Bill Calculator</title>
-<meta name="title" content="Milk Ledger — Daily Milk Tracker & Monthly Bill Calculator">
-<meta name="description" content="Free online milk ledger and daily delivery tracker. Track skipped days, calculate monthly milk bills automatically, and manage daily milk consumption online.">
-<meta name="keywords" content="milk ledger, milk tracker, daily milk delivery tracker, milk bill calculator, milk tally online">
-<meta name="robots" content="index, follow">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="canonical" href="https://dailymilktracker.netlify.app/">
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dailymilktracker.netlify.app/">
+  <meta property="og:title" content="Milk Ledger — Daily Milk Tracker & Monthly Bill Calculator">
+  <meta property="og:description" content="Track daily milk delivery, mark skipped days, and calculate your monthly bill instantly.">
+  <meta property="og:image" content="https://dailymilktracker.netlify.app/preview-image.png">
 
-<!-- Open Graph / Facebook / WhatsApp Preview -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dailymilktracker.netlify.app/">
-<meta property="og:title" content="Milk Ledger — Daily Milk Tracker & Monthly Bill Calculator">
-<meta property="og:description" content="Track daily milk delivery, mark skipped days, and calculate your monthly bill instantly.">
-<meta property="og:image" content="https://dailymilktracker.netlify.app/preview-image.png">
-
-<!-- Twitter Cards -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://dailymilktracker.netlify.app/">
-<meta property="twitter:title" content="Milk Ledger — Daily Milk Tracker & Monthly Bill Calculator">
-<meta property="twitter:description" content="Track daily milk delivery, mark skipped days, and calculate your monthly bill instantly.">
-<meta property="twitter:image" content="https://dailymilktracker.netlify.app/preview-image.png">
-
-<!-- Schema.org Structured Data for Web App -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Milk Ledger",
-  "url": "https://dailymilktracker.netlify.app/",
-  "description": "Daily milk consumption tracker and monthly bill calculator.",
-  "applicationCategory": "UtilityApplication",
-  "operatingSystem": "All"
-}
-</script>
+  <!-- Schema.org Structured Data for Web App -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Milk Ledger",
+    "url": "https://dailymilktracker.netlify.app/",
+    "description": "Daily milk consumption tracker and monthly bill calculator.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All"
+  }
+  </script>
   <style>
     :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#19323a;--muted:#6d7b7d;--line:#e5e7df;--teal:#0f766e;--teal-pale:#dcf3ee;--amber:#c77814;--amber-pale:#fff0d8;--rose:#b95050;--shadow:0 20px 60px #27343a18;--glow:#dff2ed;--card:#fff;--subtle:#fafaf8;--total-a:#e1f5ee;--total-b:#f4fbf8}
     body.dark-mode{--bg:#142124;--paper:#1c2b2e;--ink:#edf5f3;--muted:#aebfbd;--line:#35484a;--teal:#55c3b4;--teal-pale:#254d4b;--amber:#f1af55;--amber-pale:#4c3b24;--shadow:0 20px 60px #0008;--glow:#1f4947;--card:#223437;--subtle:#1a292c;--total-a:#1c4d49;--total-b:#203b3b}
     *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 0 0,var(--glow) 0,transparent 30rem),var(--bg);font:14px Inter,sans-serif;color:var(--ink);transition:background .25s,color .25s}
     button,input{font:inherit} button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:28px 20px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}.brand{display:flex;gap:12px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 15px #19323a30}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--teal);font-size:10px;font-weight:700}.brand h1{font:700 25px Fraunces,serif;margin:2px 0 0}.today{color:var(--muted);text-align:right;font-size:12px}.today strong{color:var(--ink);display:block;font-size:13px;margin-bottom:3px}.hero{background:var(--paper);border:1px solid #e9e7de;border-radius:23px;padding:24px 25px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h2{font:600 24px Fraunces,serif;margin:3px 0 7px}.hero p{margin:0;color:var(--muted);line-height:1.55}.month-nav{display:flex;gap:8px;align-items:center;flex:none}.month-nav button,.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:18px}.month-nav button:hover,.icon-btn:hover{border-color:var(--teal);color:var(--teal)}.month-nav span{font:600 clamp(15px,3vw,20px) Inter,sans-serif;min-width:150px;text-align:center}
     .hero.month-only{justify-content:center;padding:14px 25px}.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.service{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"heading toggle" "fields fields";gap:15px 12px;box-shadow:0 2px 7px #19323a08;transition:border-color .2s,opacity .2s}.service:focus-within{border-color:#8cd9cc;box-shadow:0 0 0 3px #dcf3ee}.service.inactive{opacity:.62;background:#fafaf8}.service-heading{grid-area:heading;display:flex;align-items:center;gap:11px;min-width:0}.service .symbol{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}.service-copy{min-width:0}.milk .symbol{background:var(--teal-pale)}.news .symbol{background:var(--amber-pale)}.cook .symbol{background:#f7e5f1}.maid .symbol{background:#e8edff}.service h3{font-size:14px;margin:0 0 3px}.service p{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.service-fields{grid-area:fields;display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}.service-fields.two-fields{grid-template-columns:1fr 1fr}.service-fields.one-field{grid-template-columns:1fr}.field-label{display:block;font:10px DM Mono,monospace;text-transform:uppercase;letter-spacing:.035em;color:var(--muted);white-space:nowrap}.service input[type=number]{display:block;margin-top:6px;width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 9px;color:var(--ink);font:600 13px Inter,sans-serif}.service input[type=number]:focus{outline:2px solid #8cd9cc;border-color:transparent}.service .track-label{grid-area:toggle;display:flex;gap:7px;align-items:center;color:var(--muted);font:700 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;cursor:pointer}.track-label input{position:absolute;opacity:0;pointer-events:none}.track-label .switch{width:31px;height:18px;border-radius:99px;background:#d9dfda;position:relative;transition:background .2s}.track-label .switch:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 1px 3px #0003;transition:transform .2s}.track-label input:checked + .switch{background:var(--teal)}.track-label input:checked + .switch:after{transform:translateX(13px)}
-    .ledger{background:var(--paper);border:1px solid var(--line);border-radius:23px;overflow:hidden;box-shadow:var(--shadow)}.ledger-head{padding:20px 22px 16px;display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line)}.ledger-head h2{font:600 19px Fraunces,serif;margin:0}.legend{display:flex;gap:15px;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%}.milk-dot{background:var(--teal)}.news-dot{background:var(--amber)}.cook-dot{background:#a3477b}.maid-dot{background:#5064b7}.off-dot{background:#d9dfda}.days{padding:8px 10px 12px;overflow-x:auto}.day{min-width:calc(82px + var(--cols) * 145px);display:grid;grid-template-columns:82px repeat(var(--cols),minmax(145px,1fr));align-items:center;gap:11px;padding:9px 11px;border-radius:13px}.day:hover{background:#fafbf7}.day.today{background:#f1faf7}.date{font-size:12px;color:var(--muted);line-height:1.35}.date b{font-size:15px;color:var(--ink);display:block}.supply{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 7px 6px 9px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:7px}.supply.off{background:#fafaf8;color:#9aa3a1}.supply .info{min-width:0}.supply .name{font-size:11px;font-weight:700;display:block}.supply .detail{font:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.toggle{border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700;color:#fff;background:var(--teal);flex:none}.newspaper .toggle{background:var(--amber)}.cook .toggle{background:#a3477b}.maid .toggle{background:#5064b7}.off .toggle{background:#e6e9e4;color:#697372}.empty{height:63px;display:grid;place-items:center;color:#a5aeaa;font-size:13px}.summary{border-top:1px solid var(--line);background:#fcfcf8;padding:14px}.sum.hidden{display:none}.sum small{display:block;color:var(--muted);margin-bottom:5px}.sum b{font:600 21px Fraunces,serif}.sum em{font-style:normal;color:var(--teal);font:11px DM Mono,monospace}.sum.total{background:linear-gradient(120deg,#e1f5ee,#f4fbf8);border:1px solid #bde5d9;border-radius:15px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}.sum.total small{font-weight:700;color:#30655e;margin:0 0 3px}.sum.total b{color:var(--teal);font:700 30px Fraunces,serif}.sum.total em{color:#4b7770}.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.breakdown .sum{padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff}.breakdown .sum small{font-size:11px;margin-bottom:3px}.breakdown .sum b{font-size:18px}.breakdown .sum em{display:block;margin-top:3px;font-size:10px}.note{margin:15px 3px;color:var(--muted);font-size:12px;line-height:1.5}.note kbd{background:#e6e9e4;border-radius:4px;padding:2px 4px;font:11px DM Mono,monospace;color:#4d5c5d}.site-footer{margin:22px 3px 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.site-footer .footer-label{font:10px DM Mono,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.footer-links{display:flex;gap:10px;flex-wrap:wrap}.footer-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;transition:border-color .2s,color .2s}.footer-link:hover{border-color:var(--teal);color:var(--teal)}
-    .theme-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:17px}.theme-toggle:hover{border-color:var(--teal);color:var(--teal)}.top-actions{display:flex;align-items:center;gap:12px}.service input[type=number],.month-nav button,.breakdown .sum,.supply{background:var(--card)}.service.inactive,.supply.off{background:var(--subtle)}.day:hover{background:var(--subtle)}.day.today{background:var(--teal-pale)}.summary{background:var(--subtle)}.sum.total{background:linear-gradient(120deg,var(--total-a),var(--total-b));border-color:var(--teal-pale)}body.dark-mode .cook .symbol{background:#503549}body.dark-mode .maid .symbol{background:#303c69}body.dark-mode .logo{color:var(--paper)}body.dark-mode .track-label .switch:after{background:#eaf3f1}.supply-actions{display:flex;gap:4px;align-items:center;flex-shrink:0}.edit-milk{width:27px;height:27px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--teal);font-size:14px;line-height:1}.edit-milk:hover{border-color:var(--teal);background:var(--teal-pale)}.editor-backdrop{position:fixed;inset:0;z-index:10;background:#10232688;display:grid;place-items:center;padding:20px}.editor-backdrop[hidden]{display:none}.milk-editor{width:min(360px,100%);border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:21px}.milk-editor h2{font:600 21px Fraunces,serif;margin:0 0 4px}.milk-editor p{color:var(--muted);font-size:12px;margin:0 0 17px}.milk-editor label{display:block;color:var(--muted);font:10px DM Mono,monospace;text-transform:uppercase}.milk-editor input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif}.editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.editor-actions button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);color:var(--ink);font-weight:600}.editor-actions .save-milk{background:var(--teal);border-color:var(--teal);color:#fff}.days{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.day{min-width:calc(82px + var(--cols) * 170px);grid-template-columns:82px repeat(var(--cols),minmax(170px,1fr));scroll-snap-align:start}
+    .ledger{background:var(--paper);border:1px solid var(--line);border-radius:23px;overflow:hidden;box-shadow:var(--shadow)}.ledger-head{padding:20px 22px 16px;display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line)}.ledger-head h2{font:600 19px Fraunces,serif;margin:0}.legend{display:flex;gap:15px;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%}.milk-dot{background:var(--teal)}.news-dot{background:var(--amber)}.cook-dot{background:#a3477b}.maid-dot{background:#5064b7}.off-dot{background:#d9dfda}.days{padding:8px 10px 12px;overflow-x:auto}.day{min-width:calc(82px + var(--cols) * 145px);display:grid;grid-template-columns:82px repeat(var(--cols),minmax(145px,1fr));align-items:center;gap:11px;padding:9px 11px;border-radius:13px}.day:hover{background:#fafbf7}.day.today{background:#f1faf7}.date{font-size:12px;color:var(--muted);line-height:1.35}.date b{font-size:15px;color:var(--ink);display:block}.supply{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 7px 6px 9px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:7px}.supply.off{background:#fafaf8;color:#9aa3a1}.supply .info{min-width:0}.supply .name{font-size:11px;font-weight:700;display:block}.supply .detail{font:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.toggle{border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700;color:#fff;background:var(--teal);flex:none}.newspaper .toggle{background:var(--amber)}.cook .toggle{background:#a3477b}.maid .toggle{background:#5064b7}.off .toggle{background:#e6e9e4;color:#697372}.empty{height:63px;display:grid;place-items:center;color:#a5aeaa;font-size:13px}.summary{border-top:1px solid var(--line);background:#fcfcf8;padding:14px}.sum.hidden{display:none}.sum small{display:block;color:var(--muted);margin-bottom:5px}.sum b{font:600 21px Fraunces,serif}.sum em{font-style:normal;color:var(--teal);font:11px DM Mono,monospace}.sum.total{background:linear-gradient(120deg,#e1f5ee,#f4fbf8);border:1px solid #bde5d9;border-radius:15px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}.sum.total small{font-weight:700;color:#30655e;margin:0 0 3px}.sum.total b{color:var(--teal);font:700 30px Fraunces,serif}.sum.total em{color:#4b7770}.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.breakdown .sum{padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff}.breakdown .sum small{font-size:11px;margin-bottom:3px}.breakdown .sum b{font-size:18px}.breakdown .sum em{display:block;margin-top:3px;font-size:10px}.note{margin:15px 3px;color:var(--muted);font-size:12px;line-height:1.5}.note kbd{background:#e6e9e4;border-radius:4px;padding:2px 4px;font:11px DM Mono,monospace;color:#4d5c5d}.site-footer{margin:22px 3px 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.footer-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.footer-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;transition:border-color .2s,color .2s}.footer-link:hover{border-color:var(--teal);color:var(--teal)}
+    .theme-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:17px}.theme-toggle:hover{border-color:var(--teal);color:var(--teal)}.top-actions{display:flex;align-items:center;gap:12px}.service input[type=number],.month-nav button,.breakdown .sum,.supply{background:var(--card)}.service.inactive,.supply.off{background:var(--subtle)}.day:hover{background:var(--subtle)}.day.today{background:var(--teal-pale)}.summary{background:var(--subtle)}.sum.total{background:linear-gradient(120deg,var(--total-a),var(--total-b));border-color:var(--teal-pale)}body.dark-mode .cook .symbol{background:#503549}body.dark-mode .maid .symbol{background:#303c69}body.dark-mode .logo{color:var(--paper)}body.dark-mode .track-label .switch:after{background:#eaf3f1}.supply-actions{display:flex;gap:4px;align-items:center;flex-shrink:0}.edit-milk{width:27px;height:27px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--teal);font-size:14px;line-height:1}.edit-milk:hover{border-color:var(--teal);background:var(--teal-pale)}.editor-backdrop{position:fixed;inset:0;z-index:10;background:#10232688;display:grid;place-items:center;padding:20px}.editor-backdrop[hidden]{display:none}.milk-editor{width:min(360px,100%);border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:21px}.milk-editor h2{font:600 21px Fraunces,serif;margin:0 0 4px}.milk-editor p{color:var(--muted);font-size:12px;margin:0 0 17px}.milk-editor label{display:block;color:var(--muted);font:10px DM Mono,monospace;text-transform:uppercase}.milk-editor input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif}.editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.editor-actions button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);color:var(--ink);font-weight:600}.editor-actions .save-milk{background:var(--teal);border-color:var(--teal);color:#fff}.days{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.day{min-width:calc(82px + var(--cols) * 170px);grid-template-columns:82px repeat(var(--cols),minmax(170px,1fr));scroll-snap-align:start}
     @media(max-width:650px){.app{padding:18px 12px 44px}.top{align-items:flex-start}.today{display:none}.hero{padding:19px;display:block}.hero h2{font-size:21px}.month-nav{margin-top:17px;justify-content:space-between}.month-nav span{flex:1}.setup{grid-template-columns:1fr;gap:9px;margin:14px 0}.service{padding:14px}.ledger-head{padding:16px}.legend{display:none}.day{min-width:calc(54px + var(--cols) * 130px);grid-template-columns:54px repeat(var(--cols),130px);gap:6px;padding:8px 3px}.date{font-size:10px}.date b{font-size:13px}.supply{padding:5px;min-height:50px;align-items:stretch;flex-direction:column}.supply .detail{font-size:10px}.supply-actions{width:100%}.toggle{padding:5px;flex:1;min-width:0}.edit-milk{flex:none}.summary{padding:10px}.sum.total{padding:15px}.sum.total b{font-size:27px}.breakdown{grid-template-columns:1fr 1fr}.sum b{font-size:18px}}
   </style>
 </head>
 <body>
 <main class="app">
-  <header class="top"><div class="brand"><div class="logo">⌂</div><div><div class="eyebrow">Daily supplies</div><h1>Home Ledger</h1></div></div><div class="top-actions"><div class="today" id="today"></div><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button></div></header>
+  <header class="top">
+    <div class="brand"><div class="logo">⌂</div><div><div class="eyebrow">Daily supplies</div><h1>Home Ledger</h1></div></div>
+    <div class="top-actions">
+      <div class="today" id="today"></div>
+      <button id="langToggle" class="theme-toggle" type="button" aria-label="Switch Language" title="Switch language" style="font-size:13px; font-weight:700;">अ/A</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button>
+    </div>
+  </header>
   <section class="hero month-only"><div class="month-nav"><button id="prev" aria-label="Previous month">‹</button><span id="month"></span><button id="next" aria-label="Next month">›</button></div></section>
   <section class="setup" aria-label="Supply preferences">
-    <article class="service milk" data-service="milk"><div class="service-heading"><div class="symbol">🥛</div><div class="service-copy"><h3>Milk delivery</h3><p>Daily default quantity and rate</p></div></div><label class="track-label"><input id="milkEnabled" type="checkbox" checked><span class="switch"></span>Active</label><div class="service-fields two-fields"><label class="field-label">Liters / day<input id="milkQty" type="number" min="0" step="0.5" value="0.5"></label><label class="field-label">₹ / liter<input id="milkRate" type="number" min="0" step="1" value="60"></label></div></article>
-    <article class="service news" data-service="news"><div class="service-heading"><div class="symbol">📰</div><div class="service-copy"><h3>Newspaper</h3><p>One paper delivered each morning</p></div></div><label class="track-label"><input id="newsEnabled" type="checkbox" checked><span class="switch"></span>Active</label><div class="service-fields one-field"><label class="field-label">₹ / day<input id="newsRate" type="number" min="0" step="1" value="6"></label></div></article>
-    <article class="service cook" data-service="cook"><div class="service-heading"><div class="symbol">🥦</div><div class="service-copy"><h3>Cook</h3><p>Mark only the days they were absent</p></div></div><label class="track-label"><input id="cookEnabled" type="checkbox"><span class="switch"></span>Active</label><div class="service-fields one-field"><label class="field-label">₹ / month<input id="cookRate" type="number" min="0" step="1" value="5000"></label></div></article>
-    <article class="service maid" data-service="maid"><div class="service-heading"><div class="symbol">🧹</div><div class="service-copy"><h3>Maid</h3><p>Mark only the days they were absent</p></div></div><label class="track-label"><input id="maidEnabled" type="checkbox"><span class="switch"></span>Active</label><div class="service-fields one-field"><label class="field-label">₹ / month<input id="maidRate" type="number" min="0" step="1" value="3500"></label></div></article>
+    <article class="service milk" data-service="milk"><div class="service-heading"><div class="symbol">🥛</div><div class="service-copy"><h3>Milk delivery</h3><p>Daily default quantity and rate</p></div></div><label class="track-label"><input id="milkEnabled" type="checkbox" checked><span class="switch"></span><span class="track-text">Active</span></label><div class="service-fields two-fields"><label class="field-label" id="labelMilkQty">Liters / day<input id="milkQty" type="number" min="0" step="0.5" value="0.5"></label><label class="field-label" id="labelMilkRate">₹ / liter<input id="milkRate" type="number" min="0" step="1" value="60"></label></div></article>
+    <article class="service news" data-service="news"><div class="service-heading"><div class="symbol">📰</div><div class="service-copy"><h3>Newspaper</h3><p>One paper delivered each morning</p></div></div><label class="track-label"><input id="newsEnabled" type="checkbox" checked><span class="switch"></span><span class="track-text">Active</span></label><div class="service-fields one-field"><label class="field-label" id="labelNewsRate">₹ / day<input id="newsRate" type="number" min="0" step="1" value="6"></label></div></article>
+    <article class="service cook" data-service="cook"><div class="service-heading"><div class="symbol">🥦</div><div class="service-copy"><h3>Cook</h3><p>Mark only the days they were absent</p></div></div><label class="track-label"><input id="cookEnabled" type="checkbox"><span class="switch"></span><span class="track-text">Active</span></label><div class="service-fields one-field"><label class="field-label" id="labelCookRate">₹ / month<input id="cookRate" type="number" min="0" step="1" value="5000"></label></div></article>
+    <article class="service maid" data-service="maid"><div class="service-heading"><div class="symbol">🧹</div><div class="service-copy"><h3>Maid</h3><p>Mark only the days they were absent</p></div></div><label class="track-label"><input id="maidEnabled" type="checkbox"><span class="switch"></span><span class="track-text">Active</span></label><div class="service-fields one-field"><label class="field-label" id="labelMaidRate">₹ / month<input id="maidRate" type="number" min="0" step="1" value="3500"></label></div></article>
   </section>
-  <section class="ledger"><div class="ledger-head"><h2>Daily service log</h2><div class="legend"><span><i class="dot milk-dot"></i>Milk</span><span><i class="dot news-dot"></i>Newspaper</span><span><i class="dot cook-dot"></i>Cook</span><span><i class="dot maid-dot"></i>Maid</span><span><i class="dot off-dot"></i>No delivery / Absent</span></div></div><div class="days" id="days"></div><div class="summary"><div class="breakdown"><div class="sum" data-service="milk"><small>Milk this month</small><b id="milkTotal">—</b><em id="milkMeta"></em></div><div class="sum" data-service="news"><small>Newspaper</small><b id="newsTotal">—</b><em id="newsMeta"></em></div><div class="sum" data-service="cook"><small>Cook</small><b id="cookTotal">—</b><em id="cookMeta"></em></div><div class="sum" data-service="maid"><small>Maid</small><b id="maidTotal">—</b><em id="maidMeta"></em></div></div><div class="sum total"><div><small>Total</small><b id="grandTotal">—</b></div></div></div></section>
-  <p class="note">Tip: Use <kbd>No delivery or Absent</kbd> only for missed days — your totals update instantly and stay saved in this browser.</p>
+  <section class="ledger">
+    <div class="ledger-head">
+      <h2>Daily service log</h2>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="summary">
+      <div class="breakdown">
+        <div class="sum" data-service="milk"><small id="sumLabelMilk">Milk this month</small><b id="milkTotal">—</b><em id="milkMeta"></em></div>
+        <div class="sum" data-service="news"><small id="sumLabelNews">Newspaper</small><b id="newsTotal">—</b><em id="newsMeta"></em></div>
+        <div class="sum" data-service="cook"><small id="sumLabelCook">Cook</small><b id="cookTotal">—</b><em id="cookMeta"></em></div>
+        <div class="sum" data-service="maid"><small id="sumLabelMaid">Maid</small><b id="maidTotal">—</b><em id="maidMeta"></em></div>
+      </div>
+      <div class="sum total"><div><small id="sumLabelTotal">Total</small><b id="grandTotal">—</b></div></div>
+    </div>
+  </section>
+  <p class="note" id="noteTip">Tip: Use <kbd>No delivery or Absent</kbd> only for missed days — your totals update instantly and stay saved in this browser.</p>
   <footer class="site-footer">
-    <span class="footer-label">More from us</span>
+    <!-- Made in India Badge (Replaces 'More from us') -->
+    <div id="madeInIndia" style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muted); font-size: 13px;">
+      <span style="font-size: 18px; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.15));">🇮🇳</span> 
+      <span id="madeInIndiaText">Proudly Made in India</span>
+    </div>
+
     <div class="footer-links">
-      <a class="footer-link" href="https://hinducalendar2026.netlify.app/" target="_blank" rel="noopener noreferrer">🪔 Our Apps</a>
-      <a class="footer-link" href="mailto:k.mrashish28ak@gmail.com?subject=Feedback">✉️ Contact Us</a>
+      <a class="footer-link" id="linkApps" href="https://hinducalendar2026.netlify.app/" target="_blank" rel="noopener noreferrer">🪔 Our Apps</a>
+      <a class="footer-link" id="linkContact" href="mailto:k.mrashish28ak@gmail.com?subject=Feedback">✉️ Contact Us</a>
     </div>
   </footer>
 </main>
-<div class="editor-backdrop" id="milkEditor" hidden role="dialog" aria-modal="true" aria-labelledby="milkEditorTitle"><form class="milk-editor" id="milkEditorForm"><h2 id="milkEditorTitle">Edit milk quantity</h2><p id="milkEditorDate"></p><label>Liters<input id="milkEditorInput" type="number" min="0" step="0.5" required></label><div class="editor-actions"><button type="button" id="cancelMilkEdit">Cancel</button><button class="save-milk" type="submit">Save quantity</button></div></form></div>
+<div class="editor-backdrop" id="milkEditor" hidden role="dialog" aria-modal="true" aria-labelledby="milkEditorTitle">
+  <form class="milk-editor" id="milkEditorForm">
+    <h2 id="milkEditorTitle">Edit milk quantity</h2>
+    <p id="milkEditorDate"></p>
+    <label id="milkEditorLabel">Liters<input id="milkEditorInput" type="number" min="0" step="0.5" required></label>
+    <div class="editor-actions">
+      <button type="button" id="cancelMilkEdit">Cancel</button>
+      <button class="save-milk" type="submit" id="saveMilkEdit">Save quantity</button>
+    </div>
+  </form>
+</div>
+
 <script>
-  const $=s=>document.querySelector(s), daysEl=$('#days'), now=new Date(); let cursor=new Date(now.getFullYear(),now.getMonth(),1);
+  const $=s=>document.querySelector(s), daysEl=$('#days'), now=new Date(); 
+  let cursor=new Date(now.getFullYear(),now.getMonth(),1);
   let store=JSON.parse(localStorage.getItem('home-ledger-v1')||'{}');
+  let currentLang = store.settings?.lang || 'en';
+
+  const translations = {
+    en: {
+      eyebrow: "Daily supplies",
+      appTitle: "Home Ledger",
+      milkTitle: "Milk delivery",
+      milkDesc: "Daily default quantity and rate",
+      newsTitle: "Newspaper",
+      newsDesc: "One paper delivered each morning",
+      cookTitle: "Cook",
+      cookDesc: "Mark only the days they were absent",
+      maidTitle: "Maid",
+      maidDesc: "Mark only the days they were absent",
+      activeText: "Active",
+      litersPerDay: "Liters / day",
+      ratePerLiter: "₹ / liter",
+      ratePerDay: "₹ / day",
+      ratePerMonth: "₹ / month",
+      logTitle: "Daily service log",
+      legendMilk: "Milk",
+      legendNews: "Newspaper",
+      legendCook: "Cook",
+      legendMaid: "Maid",
+      legendOff: "No delivery / Absent",
+      emptyChoose: "Choose one or more services above to start your daily ledger.",
+      emptyMonthNotStarted: "This month has not started yet.",
+      noDelivery: "No delivery",
+      absent: "Absent",
+      present: "Present",
+      restore: "Restore",
+      custom: "custom",
+      dailyPaper: "📰 Daily paper",
+      homeCooking: "🥦 Home cooking",
+      housekeeping: "🧹 Housekeeping",
+      milkThisMonth: "Milk this month",
+      newspaper: "Newspaper",
+      cook: "Cook",
+      maid: "Maid",
+      total: "Total",
+      delivered: "delivered",
+      worked: "worked",
+      absentMeta: "absent",
+      dayRateMeta: "/day",
+      tip: "Tip: Use <kbd>No delivery or Absent</kbd> only for missed days — your totals update instantly and stay saved in this browser.",
+      ourApps: "🪔 Our Apps",
+      contactUs: "✉️ Contact Us",
+      madeInIndia: "Proudly Made in India",
+      todayText: "Today",
+      editTitle: "Edit milk quantity",
+      litersLabel: "Liters",
+      cancel: "Cancel",
+      saveQty: "Save quantity"
+    },
+    hi: {
+      eyebrow: "दैनिक सामग्री",
+      appTitle: "होम लेजर",
+      milkTitle: "दूध वितरण",
+      milkDesc: "दैनिक डिफ़ॉल्ट मात्रा और दर",
+      newsTitle: "अखबार",
+      newsDesc: "हर सुबह एक अखबार",
+      cookTitle: "रसोइया",
+      cookDesc: "केवल अनुपस्थित दिन चिह्नित करें",
+      maidTitle: "नौकरानी",
+      maidDesc: "केवल अनुपस्थित दिन चिह्नित करें",
+      activeText: "सक्रिय",
+      litersPerDay: "लीटर / दिन",
+      ratePerLiter: "₹ / लीटर",
+      ratePerDay: "₹ / दिन",
+      ratePerMonth: "₹ / महीना",
+      logTitle: "दैनिक सेवा लॉग",
+      legendMilk: "दूध",
+      legendNews: "अखबार",
+      legendCook: "रसोइया",
+      legendMaid: "नौकरानी",
+      legendOff: "कोई वितरण नहीं / अनुपस्थित",
+      emptyChoose: "अपना दैनिक लेज़र शुरू करने के लिए ऊपर से एक या अधिक सेवाएं चुनें।",
+      emptyMonthNotStarted: "यह महीना अभी शुरू नहीं हुआ है।",
+      noDelivery: "कोई वितरण नहीं",
+      absent: "अनुपस्थित",
+      present: "उपस्थित",
+      restore: "पुनर्स्थापित करें",
+      custom: "कस्टम",
+      dailyPaper: "📰 दैनिक अखबार",
+      homeCooking: "🥦 घर का खाना",
+      housekeeping: "🧹 घर की सफाई",
+      milkThisMonth: "इस महीने का दूध",
+      newspaper: "अखबार",
+      cook: "रसोइया",
+      maid: "नौकरानी",
+      total: "कुल योग",
+      delivered: "वितरित",
+      worked: "काम किया",
+      absentMeta: "अनुपस्थित",
+      dayRateMeta: "/दिन",
+      tip: "सुझाव: केवल छूटे हुए दिनों के लिए <kbd>कोई वितरण नहीं या अनुपस्थित</kbd> का उपयोग करें — आपका कुल योग तुरंत अपडेट होता है और सुरक्षित रहता है।",
+      ourApps: "🪔 हमारे ऐप्स",
+      contactUs: "✉️ संपर्क करें",
+      madeInIndia: "भारत में गर्व से निर्मित",
+      todayText: "आज",
+      editTitle: "दूध की मात्रा बदलें",
+      litersLabel: "लीटर",
+      cancel: "रद्द करें",
+      saveQty: "मात्रा सहेजें"
+    }
+  };
+
   const key=()=>`${cursor.getFullYear()}-${cursor.getMonth()}`;
-  const settings=()=>({milkQty:+$('#milkQty').value||0,milkRate:+$('#milkRate').value||0,newsRate:+$('#newsRate').value||0,cookRate:+$('#cookRate').value||0,maidRate:+$('#maidRate').value||0,milkEnabled:$('#milkEnabled').checked,newsEnabled:$('#newsEnabled').checked,cookEnabled:$('#cookEnabled').checked,maidEnabled:$('#maidEnabled').checked,newsDaily:true,theme:document.body.classList.contains('dark-mode')?'dark':'light'});
+  const settings=()=>({milkQty:+$('#milkQty').value||0,milkRate:+$('#milkRate').value||0,newsRate:+$('#newsRate').value||0,cookRate:+$('#cookRate').value||0,maidRate:+$('#maidRate').value||0,milkEnabled:$('#milkEnabled').checked,newsEnabled:$('#newsEnabled').checked,cookEnabled:$('#cookEnabled').checked,maidEnabled:$('#maidEnabled').checked,newsDaily:true,theme:document.body.classList.contains('dark-mode')?'dark':'light',lang:currentLang});
+  
   function applyTheme(theme){const dark=theme==='dark';document.body.classList.toggle('dark-mode',dark);$('#themeToggle').textContent=dark?'☀':'☾';$('#themeToggle').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')}
   function save(){localStorage.setItem('home-ledger-v1',JSON.stringify(store));}
   function daysCount(){const total=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate(); if(cursor.getFullYear()===now.getFullYear()&&cursor.getMonth()===now.getMonth())return now.getDate(); if(cursor>now)return 0; return total}
-  function dateText(d){return new Date(cursor.getFullYear(),cursor.getMonth(),d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+  
+  function dateText(d){
+    const locale = currentLang === 'hi' ? 'hi-IN' : 'en-US';
+    return new Date(cursor.getFullYear(),cursor.getMonth(),d).toLocaleDateString(locale,{weekday:'short',month:'short',day:'numeric'});
+  }
+
   function toggle(d,type){const data=store[key()]||{};data[d]=data[d]||{};data[d][type]=!data[d][type];store[key()]=data;save();render()}
   let editingMilkDay=null;
   function editMilk(day){const data=store[key()]||{},entry=data[day]||{},current=entry.milk?0:(entry.milkQty??settings().milkQty);editingMilkDay=day;$('#milkEditorDate').textContent=dateText(day);$('#milkEditorInput').value=current;$('#milkEditor').hidden=false;setTimeout(()=>$('#milkEditorInput').focus(),0)}
   function closeMilkEditor(){editingMilkDay=null;$('#milkEditor').hidden=true}
   function saveMilkEdit(){if(editingMilkDay===null)return;const value=Math.max(0,Math.round((parseFloat($('#milkEditorInput').value)||0)*2)/2),data=store[key()]||{},entry=data[editingMilkDay]||{};data[editingMilkDay]=entry;if(value===0){entry.milk=true;delete entry.milkQty}else{entry.milk=false;entry.milkQty=value}store[key()]=data;save();closeMilkEditor();render()}
-  function render(){const s=settings(), totalDays=daysCount(), data=store[key()]||{}, monthName=cursor.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('#month').textContent=monthName;daysEl.innerHTML='';
-    const active=['milk','news','cook','maid'].filter(type=>s[type+'Enabled']);document.querySelectorAll('.service').forEach(card=>card.classList.toggle('inactive',!s[card.dataset.service+'Enabled']));document.querySelectorAll('.sum[data-service]').forEach(card=>card.classList.toggle('hidden',!s[card.dataset.service+'Enabled']));
-    if(!active.length){daysEl.innerHTML='<div class="empty">Choose one or more services above to start your daily ledger.</div>'} else if(!totalDays){daysEl.innerHTML='<div class="empty">This month has not started yet.</div>'} for(let d=1;d<=totalDays&&active.length;d++){let row=document.createElement('div'), e=data[d]||{}, isToday=cursor.getFullYear()==now.getFullYear()&&cursor.getMonth()==now.getMonth()&&d==now.getDate();row.className='day'+(isToday?' today':'');row.style.setProperty('--cols',active.length);const milkValue=e.milk?0:(e.milkQty??s.milkQty),details={milk:`🥛 ${milkValue.toFixed(1)} L${e.milkQty!=null?' · custom':''}`,news:'📰 Daily paper',cook:'🥦 Home cooking',maid:'🧹 Housekeeping'};row.innerHTML=`<div class="date"><b>${d}</b>${dateText(d).split(',')[0]}</div>${active.map(type=>supply(type,e[type],details[type],d)).join('')}`;daysEl.append(row)}
-    const missed=t=>Object.values(data).filter(x=>x[t]).length, missedMilk=missed('milk'), missedNews=missed('news'), missedCook=missed('cook'), missedMaid=missed('maid'), milkDays=totalDays-missedMilk, newsDays=totalDays-missedNews, cookDays=totalDays-missedCook, maidDays=totalDays-missedMaid, milkLiters=Array.from({length:totalDays},(_,i)=>{const entry=data[i+1]||{};return entry.milk?0:(entry.milkQty??s.milkQty)}).reduce((sum,value)=>sum+value,0), monthDays=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate(), milk=s.milkEnabled?milkLiters*s.milkRate:0, monthly=(days,rate)=>monthDays?days/monthDays*rate:0, newspaper=s.newsEnabled?newsDays*s.newsRate:0, cook=s.cookEnabled?monthly(cookDays,s.cookRate):0, maid=s.maidEnabled?monthly(maidDays,s.maidRate):0, total=milk+newspaper+cook+maid;$('#milkTotal').textContent=`₹${Math.round(milk)}`;$('#milkMeta').textContent=`${milkDays} delivered · ${milkLiters.toFixed(1)} L`;$('#newsTotal').textContent=`₹${Math.round(newspaper)}`;$('#newsMeta').textContent=`${newsDays} delivered · ₹${s.newsRate}/day`;$('#cookTotal').textContent=`₹${Math.round(cook)}`;$('#cookMeta').textContent=`${cookDays} worked · ${missedCook} absent`;$('#maidTotal').textContent=`₹${Math.round(maid)}`;$('#maidMeta').textContent=`${maidDays} worked · ${missedMaid} absent`;$('#grandTotal').textContent=`₹${Math.round(total)}`;
+
+  function applyLanguage(lang) {
+    const t = translations[lang];
+    document.querySelector('.eyebrow').textContent = t.eyebrow;
+    document.querySelector('.brand h1').textContent = t.appTitle;
+    document.querySelector('.milk h3').textContent = t.milkTitle;
+    document.querySelector('.milk p').textContent = t.milkDesc;
+    document.querySelector('.news h3').textContent = t.newsTitle;
+    document.querySelector('.news p').textContent = t.newsDesc;
+    document.querySelector('.cook h3').textContent = t.cookTitle;
+    document.querySelector('.cook p').textContent = t.cookDesc;
+    document.querySelector('.maid h3').textContent = t.maidTitle;
+    document.querySelector('.maid p').textContent = t.maidDesc;
+    
+    // Field Input Labels
+    $('#labelMilkQty').childNodes[0].nodeValue = t.litersPerDay + ' ';
+    $('#labelMilkRate').childNodes[0].nodeValue = t.ratePerLiter + ' ';
+    $('#labelNewsRate').childNodes[0].nodeValue = t.ratePerDay + ' ';
+    $('#labelCookRate').childNodes[0].nodeValue = t.ratePerMonth + ' ';
+    $('#labelMaidRate').childNodes[0].nodeValue = t.ratePerMonth + ' ';
+
+    document.querySelectorAll('.track-text').forEach(el => el.textContent = t.activeText);
+
+    document.querySelector('.ledger-head h2').textContent = t.logTitle;
+    
+    // Legend
+    $('#legend').innerHTML = `<span><i class="dot milk-dot"></i>${t.legendMilk}</span><span><i class="dot news-dot"></i>${t.legendNews}</span><span><i class="dot cook-dot"></i>${t.legendCook}</span><span><i class="dot maid-dot"></i>${t.legendMaid}</span><span><i class="dot off-dot"></i>${t.legendOff}</span>`;
+
+    // Summary Labels
+    $('#sumLabelMilk').textContent = t.milkThisMonth;
+    $('#sumLabelNews').textContent = t.newspaper;
+    $('#sumLabelCook').textContent = t.cook;
+    $('#sumLabelMaid').textContent = t.maid;
+    $('#sumLabelTotal').textContent = t.total;
+
+    $('#noteTip').innerHTML = t.tip;
+
+    // Footer
+    $('#linkApps').textContent = t.ourApps;
+    $('#linkContact').textContent = t.contactUs;
+    $('#madeInIndiaText').textContent = t.madeInIndia;
+
+    // Today Date Header
+    const locale = lang === 'hi' ? 'hi-IN' : 'en-US';
+    $('#today').innerHTML = `<strong>${now.toLocaleDateString(locale,{weekday:'long',month:'long',day:'numeric'})}</strong>${t.todayText}`;
+
+    // Editor Modal
+    $('#milkEditorTitle').textContent = t.editTitle;
+    $('#milkEditorLabel').childNodes[0].nodeValue = t.litersLabel;
+    $('#cancelMilkEdit').textContent = t.cancel;
+    $('#saveMilkEdit').textContent = t.saveQty;
   }
-  function supply(type,off,detail,day){const title={milk:'Milk',news:'Newspaper',cook:'Cook',maid:'Maid'}[type],edit=type==='milk'?`<button class="edit-milk" type="button" title="Edit milk quantity" aria-label="Edit milk quantity" data-edit-milk="${day}">✎</button>`:'';return `<div class="supply ${type==='news'?'newspaper':type} ${off?'off':''}"><div class="info"><span class="name">${title}</span><span class="detail">${off?(type==='milk'||type==='news'?'No delivery':'Absent'):detail}</span></div><div class="supply-actions">${edit}<button class="toggle" onclick="toggle(${day},'${type}')">${off?'Restore':'Present'}</button></div></div>`}
+
+  function render(){
+    const s=settings(), totalDays=daysCount(), data=store[key()]||{};
+    const t = translations[currentLang];
+    const locale = currentLang === 'hi' ? 'hi-IN' : 'en-US';
+    
+    const monthName=cursor.toLocaleDateString(locale,{month:'long',year:'numeric'});
+    $('#month').textContent=monthName;
+    daysEl.innerHTML='';
+
+    const active=['milk','news','cook','maid'].filter(type=>s[type+'Enabled']);
+    document.querySelectorAll('.service').forEach(card=>card.classList.toggle('inactive',!s[card.dataset.service+'Enabled']));
+    document.querySelectorAll('.sum[data-service]').forEach(card=>card.classList.toggle('hidden',!s[card.dataset.service+'Enabled']));
+    
+    if(!active.length){
+      daysEl.innerHTML=`<div class="empty">${t.emptyChoose}</div>`;
+    } else if(!totalDays){
+      daysEl.innerHTML=`<div class="empty">${t.emptyMonthNotStarted}</div>`;
+    }
+
+    for(let d=1;d<=totalDays&&active.length;d++){
+      let row=document.createElement('div'), e=data[d]||{}, isToday=cursor.getFullYear()==now.getFullYear()&&cursor.getMonth()==now.getMonth()&&d==now.getDate();
+      row.className='day'+(isToday?' today':'');
+      row.style.setProperty('--cols',active.length);
+      const milkValue=e.milk?0:(e.milkQty??s.milkQty);
+      
+      const details={
+        milk:`🥛 ${milkValue.toFixed(1)} ${t.litersLabel[0]||'L'}${e.milkQty!=null?` · ${t.custom}`:''}`,
+        news: t.dailyPaper,
+        cook: t.homeCooking,
+        maid: t.housekeeping
+      };
+
+      row.innerHTML=`<div class="date"><b>${d}</b>${dateText(d).split(',')[0]}</div>${active.map(type=>supply(type,e[type],details[type],d)).join('')}`;
+      daysEl.append(row);
+    }
+
+    const missed=type=>Object.values(data).filter(x=>x[type]).length;
+    const missedMilk=missed('milk'), missedNews=missed('news'), missedCook=missed('cook'), missedMaid=missed('maid');
+    const milkDays=totalDays-missedMilk, newsDays=totalDays-missedNews, cookDays=totalDays-missedCook, maidDays=totalDays-missedMaid;
+    const milkLiters=Array.from({length:totalDays},(_,i)=>{const entry=data[i+1]||{};return entry.milk?0:(entry.milkQty??s.milkQty)}).reduce((sum,value)=>sum+value,0);
+    const monthDays=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate();
+    
+    const milk=s.milkEnabled?milkLiters*s.milkRate:0;
+    const monthly=(days,rate)=>monthDays?days/monthDays*rate:0;
+    const newspaper=s.newsEnabled?newsDays*s.newsRate:0;
+    const cook=s.cookEnabled?monthly(cookDays,s.cookRate):0;
+    const maid=s.maidEnabled?monthly(maidDays,s.maidRate):0;
+    const total=milk+newspaper+cook+maid;
+
+    $('#milkTotal').textContent=`₹${Math.round(milk)}`;
+    $('#milkMeta').textContent=`${milkDays} ${t.delivered} · ${milkLiters.toFixed(1)} ${t.litersLabel[0]||'L'}`;
+    
+    $('#newsTotal').textContent=`₹${Math.round(newspaper)}`;
+    $('#newsMeta').textContent=`${newsDays} ${t.delivered} · ₹${s.newsRate}${t.dayRateMeta}`;
+    
+    $('#cookTotal').textContent=`₹${Math.round(cook)}`;
+    $('#cookMeta').textContent=`${cookDays} ${t.worked} · ${missedCook} ${t.absentMeta}`;
+    
+    $('#maidTotal').textContent=`₹${Math.round(maid)}`;
+    $('#maidMeta').textContent=`${maidDays} ${t.worked} · ${missedMaid} ${t.absentMeta}`;
+    
+    $('#grandTotal').textContent=`₹${Math.round(total)}`;
+  }
+
+  function supply(type,off,detail,day){
+    const t = translations[currentLang];
+    const title={
+      milk: t.legendMilk,
+      news: t.legendNews,
+      cook: t.legendCook,
+      maid: t.legendMaid
+    }[type];
+
+    const edit=type==='milk'?`<button class="edit-milk" type="button" title="${t.editTitle}" aria-label="${t.editTitle}" data-edit-milk="${day}">✎</button>`:'';
+    const statusText = off ? (type==='milk'||type==='news' ? t.noDelivery : t.absent) : detail;
+    const btnText = off ? t.restore : t.present;
+
+    return `<div class="supply ${type==='news'?'newspaper':type} ${off?'off':''}"><div class="info"><span class="name">${title}</span><span class="detail">${statusText}</span></div><div class="supply-actions">${edit}<button class="toggle" onclick="toggle(${day},'${type}')">${btnText}</button></div></div>`;
+  }
+
   applyTheme(store.settings?.theme||'light');
-  if(store.settings){if(!store.settings.newsDaily){store.settings.newsRate=6;store.settings.newsDaily=true;save()}$('#milkQty').value=store.settings.milkQty;$('#milkRate').value=store.settings.milkRate;$('#newsRate').value=store.settings.newsRate;if(store.settings.cookRate!=null)$('#cookRate').value=store.settings.cookRate;if(store.settings.maidRate!=null)$('#maidRate').value=store.settings.maidRate;['milk','news','cook','maid'].forEach(type=>{if(store.settings[type+'Enabled']!=null)$('#'+type+'Enabled').checked=store.settings[type+'Enabled']})}
-  daysEl.addEventListener('click',event=>{const button=event.target.closest('[data-edit-milk]');if(button)editMilk(+button.dataset.editMilk)});$('#milkEditorForm').addEventListener('submit',event=>{event.preventDefault();saveMilkEdit()});$('#cancelMilkEdit').onclick=closeMilkEditor;$('#milkEditor').addEventListener('click',event=>{if(event.target.id==='milkEditor')closeMilkEditor()});['milkQty','milkRate','newsRate','cookRate','maidRate','milkEnabled','newsEnabled','cookEnabled','maidEnabled'].forEach(id=>$('#'+id).addEventListener('input',()=>{store.settings=settings();save();render()}));$('#themeToggle').onclick=()=>{applyTheme(document.body.classList.contains('dark-mode')?'light':'dark');store.settings=settings();save()};$('#prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);render()};$('#next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);render()};$('#today').innerHTML=`<strong>${now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</strong>Today`;render();
+  
+  if(store.settings){
+    if(!store.settings.newsDaily){store.settings.newsRate=6;store.settings.newsDaily=true;save()}
+    $('#milkQty').value=store.settings.milkQty;
+    $('#milkRate').value=store.settings.milkRate;
+    $('#newsRate').value=store.settings.newsRate;
+    if(store.settings.cookRate!=null)$('#cookRate').value=store.settings.cookRate;
+    if(store.settings.maidRate!=null)$('#maidRate').value=store.settings.maidRate;
+    ['milk','news','cook','maid'].forEach(type=>{if(store.settings[type+'Enabled']!=null)$('#'+type+'Enabled').checked=store.settings[type+'Enabled']});
+  }
+  
+  daysEl.addEventListener('click',event=>{const button=event.target.closest('[data-edit-milk]');if(button)editMilk(+button.dataset.editMilk)});
+  $('#milkEditorForm').addEventListener('submit',event=>{event.preventDefault();saveMilkEdit()});
+  $('#cancelMilkEdit').onclick=closeMilkEditor;
+  $('#milkEditor').addEventListener('click',event=>{if(event.target.id==='milkEditor')closeMilkEditor()});
+  
+  ['milkQty','milkRate','newsRate','cookRate','maidRate','milkEnabled','newsEnabled','cookEnabled','maidEnabled'].forEach(id=>$('#'+id).addEventListener('input',()=>{store.settings=settings();save();render()}));
+  
+  $('#themeToggle').onclick=()=>{applyTheme(document.body.classList.contains('dark-mode')?'light':'dark');store.settings=settings();save()};
+  
+  $('#langToggle').onclick = () => {
+    currentLang = currentLang === 'en' ? 'hi' : 'en';
+    store.settings = settings();
+    save();
+    applyLanguage(currentLang);
+    render();
+  };
+
+  applyLanguage(currentLang);
+  $('#prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);render()};
+  $('#next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);render()};
+  render();
 </script>
 
-<!--
-  Hidden visit counter — not shown anywhere in the UI on purpose.
-  Numbers are readable via DevTools:
-    • Elements tab  -> <html> tag's data-total-hits / data-total-unique-users /
-                        data-weekly-hits / data-weekly-unique-users attributes
-    • Console tab   -> a single labeled "[site stats]" log per page load
-
-  Uses CounterAPI's free, no-signup V1 endpoint (https://counterapi.dev).
-  "Unique" = unique browser (deduped via a localStorage flag), not a verified
-  person — same person on two devices counts twice, clearing site data resets
-  it. Some ad-blockers may block requests to counter APIs, which will quietly
-  undercount rather than error.
-
-  CA_NAMESPACE below only needs to be reasonably unique to you — V1 counters
-  are public, so anyone who guesses the exact namespace+name could read or
-  bump it too. Change it to something only you'd know if that matters to you.
--->
+<!-- Hidden visit counter -->
 <script>
 (function(){
   const CA_NAMESPACE = 'home-supply-ledger-ashish2026';
@@ -183,4 +466,5 @@
   })();
 })();
 </script>
-</body></html>
+</body>
+</html>
