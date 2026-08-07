@@ -45,11 +45,20 @@
     :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#19323a;--muted:#6d7b7d;--line:#e5e7df;--teal:#0f766e;--teal-pale:#dcf3ee;--amber:#c77814;--amber-pale:#fff0d8;--rose:#b95050;--shadow:0 20px 60px #27343a18;--glow:#dff2ed;--card:#fff;--subtle:#fafaf8;--total-a:#e1f5ee;--total-b:#f4fbf8}
     body.dark-mode{--bg:#142124;--paper:#1c2b2e;--ink:#edf5f3;--muted:#aebfbd;--line:#35484a;--teal:#55c3b4;--teal-pale:#254d4b;--amber:#f1af55;--amber-pale:#4c3b24;--shadow:0 20px 60px #0008;--glow:#1f4947;--card:#223437;--subtle:#1a292c;--total-a:#1c4d49;--total-b:#203b3b}
     *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 0 0,var(--glow) 0,transparent 30rem),var(--bg);font:14px Inter,sans-serif;color:var(--ink);transition:background .25s,color .25s}
-    button,input{font:inherit} button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:28px 20px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}.brand{display:flex;gap:12px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 15px #19323a30}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--teal);font-size:10px;font-weight:700}.brand h1{font:700 25px Fraunces,serif;margin:2px 0 0}.today{color:var(--muted);text-align:right;font-size:12px}.today strong{color:var(--ink);display:block;font-size:13px;margin-bottom:3px}.hero{background:var(--paper);border:1px solid #e9e7de;border-radius:23px;padding:24px 25px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h2{font:600 24px Fraunces,serif;margin:3px 0 7px}.hero p{margin:0;color:var(--muted);line-height:1.55}.month-nav{display:flex;gap:8px;align-items:center;flex:none}.month-nav button,.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:18px}.month-nav button:hover,.icon-btn:hover{border-color:var(--teal);color:var(--teal)}.month-nav span{font:600 clamp(15px,3vw,20px) Inter,sans-serif;min-width:150px;text-align:center}
+    button,input{font:inherit} button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:28px 20px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}.brand{display:flex;gap:12px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 15px #19323a30}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--teal);font-size:10px;font-weight:700}.brand h1{font:700 25px Fraunces,serif;margin:2px 0 0}
+    
+    .hero{background:var(--paper);border:1px solid #e9e7de;border-radius:23px;padding:24px 25px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h2{font:600 24px Fraunces,serif;margin:3px 0 7px}.hero p{margin:0;color:var(--muted);line-height:1.55}.month-nav{display:flex;gap:8px;align-items:center;flex:none}.month-nav button,.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:18px}.month-nav button:hover,.icon-btn:hover{border-color:var(--teal);color:var(--teal)}.month-nav span{font:600 clamp(15px,3vw,20px) Inter,sans-serif;min-width:150px;text-align:center}
     .hero.month-only{justify-content:center;padding:14px 25px}.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.service{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"heading toggle" "fields fields";gap:15px 12px;box-shadow:0 2px 7px #19323a08;transition:border-color .2s,opacity .2s}.service:focus-within{border-color:#8cd9cc;box-shadow:0 0 0 3px #dcf3ee}.service.inactive{opacity:.62;background:#fafaf8}.service-heading{grid-area:heading;display:flex;align-items:center;gap:11px;min-width:0}.service .symbol{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}.service-copy{min-width:0}.milk .symbol{background:var(--teal-pale)}.news .symbol{background:var(--amber-pale)}.cook .symbol{background:#f7e5f1}.maid .symbol{background:#e8edff}.service h3{font-size:14px;margin:0 0 3px}.service p{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.service-fields{grid-area:fields;display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}.service-fields.two-fields{grid-template-columns:1fr 1fr}.service-fields.one-field{grid-template-columns:1fr}.field-label{display:block;font:10px DM Mono,monospace;text-transform:uppercase;letter-spacing:.035em;color:var(--muted);white-space:nowrap}.service input[type=number]{display:block;margin-top:6px;width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 9px;color:var(--ink);font:600 13px Inter,sans-serif}.service input[type=number]:focus{outline:2px solid #8cd9cc;border-color:transparent}.service .track-label{grid-area:toggle;display:flex;gap:7px;align-items:center;color:var(--muted);font:700 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;cursor:pointer}.track-label input{position:absolute;opacity:0;pointer-events:none}.track-label .switch{width:31px;height:18px;border-radius:99px;background:#d9dfda;position:relative;transition:background .2s}.track-label .switch:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 1px 3px #0003;transition:transform .2s}.track-label input:checked + .switch{background:var(--teal)}.track-label input:checked + .switch:after{transform:translateX(13px)}
-    .ledger{background:var(--paper);border:1px solid var(--line);border-radius:23px;overflow:hidden;box-shadow:var(--shadow)}.ledger-head{padding:20px 22px 16px;display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line)}.ledger-head h2{font:600 19px Fraunces,serif;margin:0}.legend{display:flex;gap:15px;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%}.milk-dot{background:var(--teal)}.news-dot{background:var(--amber)}.cook-dot{background:#a3477b}.maid-dot{background:#5064b7}.off-dot{background:#d9dfda}.days{padding:8px 10px 12px;overflow-x:auto}.day{min-width:calc(82px + var(--cols) * 145px);display:grid;grid-template-columns:82px repeat(var(--cols),minmax(145px,1fr));align-items:center;gap:11px;padding:9px 11px;border-radius:13px}.day:hover{background:#fafbf7}.day.today{background:#f1faf7}.date{font-size:12px;color:var(--muted);line-height:1.35}.date b{font-size:15px;color:var(--ink);display:block}.supply{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 7px 6px 9px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:7px}.supply.off{background:#fafaf8;color:#9aa3a1}.supply .info{min-width:0}.supply .name{font-size:11px;font-weight:700;display:block}.supply .detail{font:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.toggle{border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700;color:#fff;background:var(--teal);flex:none}.newspaper .toggle{background:var(--amber)}.cook .toggle{background:#a3477b}.maid .toggle{background:#5064b7}.off .toggle{background:#e6e9e4;color:#697372}.empty{height:63px;display:grid;place-items:center;color:#a5aeaa;font-size:13px}.summary{border-top:1px solid var(--line);background:#fcfcf8;padding:14px}.sum.hidden{display:none}.sum small{display:block;color:var(--muted);margin-bottom:5px}.sum b{font:600 21px Fraunces,serif}.sum em{font-style:normal;color:var(--teal);font:11px DM Mono,monospace}.sum.total{background:linear-gradient(120deg,#e1f5ee,#f4fbf8);border:1px solid #bde5d9;border-radius:15px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}.sum.total small{font-weight:700;color:#30655e;margin:0 0 3px}.sum.total b{color:var(--teal);font:700 30px Fraunces,serif}.sum.total em{color:#4b7770}.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.breakdown .sum{padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff}.breakdown .sum small{font-size:11px;margin-bottom:3px}.breakdown .sum b{font-size:18px}.breakdown .sum em{display:block;margin-top:3px;font-size:10px}.note{margin:15px 3px;color:var(--muted);font-size:12px;line-height:1.5}.note kbd{background:#e6e9e4;border-radius:4px;padding:2px 4px;font:11px DM Mono,monospace;color:#4d5c5d}.site-footer{margin:22px 3px 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.footer-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.footer-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;transition:border-color .2s,color .2s}.footer-link:hover{border-color:var(--teal);color:var(--teal)}
-    .theme-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:17px}.theme-toggle:hover{border-color:var(--teal);color:var(--teal)}.top-actions{display:flex;align-items:center;gap:12px}.service input[type=number],.month-nav button,.breakdown .sum,.supply{background:var(--card)}.service.inactive,.supply.off{background:var(--subtle)}.day:hover{background:var(--subtle)}.day.today{background:var(--teal-pale)}.summary{background:var(--subtle)}.sum.total{background:linear-gradient(120deg,var(--total-a),var(--total-b));border-color:var(--teal-pale)}body.dark-mode .cook .symbol{background:#503549}body.dark-mode .maid .symbol{background:#303c69}body.dark-mode .logo{color:var(--paper)}body.dark-mode .track-label .switch:after{background:#eaf3f1}.supply-actions{display:flex;gap:4px;align-items:center;flex-shrink:0}.edit-milk{width:27px;height:27px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--teal);font-size:14px;line-height:1}.edit-milk:hover{border-color:var(--teal);background:var(--teal-pale)}.editor-backdrop{position:fixed;inset:0;z-index:10;background:#10232688;display:grid;place-items:center;padding:20px}.editor-backdrop[hidden]{display:none}.milk-editor{width:min(360px,100%);border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:21px}.milk-editor h2{font:600 21px Fraunces,serif;margin:0 0 4px}.milk-editor p{color:var(--muted);font-size:12px;margin:0 0 17px}.milk-editor label{display:block;color:var(--muted);font:10px DM Mono,monospace;text-transform:uppercase}.milk-editor input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif}.editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.editor-actions button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);color:var(--ink);font-weight:600}.editor-actions .save-milk{background:var(--teal);border-color:var(--teal);color:#fff}.days{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.day{min-width:calc(82px + var(--cols) * 170px);grid-template-columns:82px repeat(var(--cols),minmax(170px,1fr));scroll-snap-align:start}
-    @media(max-width:650px){.app{padding:18px 12px 44px}.top{align-items:flex-start}.today{display:none}.hero{padding:19px;display:block}.hero h2{font-size:21px}.month-nav{margin-top:17px;justify-content:space-between}.month-nav span{flex:1}.setup{grid-template-columns:1fr;gap:9px;margin:14px 0}.service{padding:14px}.ledger-head{padding:16px}.legend{display:none}.day{min-width:calc(54px + var(--cols) * 130px);grid-template-columns:54px repeat(var(--cols),130px);gap:6px;padding:8px 3px}.date{font-size:10px}.date b{font-size:13px}.supply{padding:5px;min-height:50px;align-items:stretch;flex-direction:column}.supply .detail{font-size:10px}.supply-actions{width:100%}.toggle{padding:5px;flex:1;min-width:0}.edit-milk{flex:none}.summary{padding:10px}.sum.total{padding:15px}.sum.total b{font-size:27px}.breakdown{grid-template-columns:1fr 1fr}.sum b{font-size:18px}}
+    .ledger{background:var(--paper);border:1px solid var(--line);border-radius:23px;overflow:hidden;box-shadow:var(--shadow)}.ledger-head{padding:20px 22px 16px;display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line)}.ledger-head h2{font:600 19px Fraunces,serif;margin:0}.legend{display:flex;gap:15px;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%}.milk-dot{background:var(--teal)}.news-dot{background:var(--amber)}.cook-dot{background:#a3477b}.maid-dot{background:#5064b7}.off-dot{background:#d9dfda}.days{padding:8px 10px 12px;overflow-x:auto}.day{min-width:calc(82px + var(--cols) * 145px);display:grid;grid-template-columns:82px repeat(var(--cols),minmax(145px,1fr));align-items:center;gap:11px;padding:9px 11px;border-radius:13px}.day:hover{background:#fafbf7}.day.today{background:#f1faf7}.date{font-size:12px;color:var(--muted);line-height:1.35}.date b{font-size:15px;color:var(--ink);display:block}
+    .supply{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 7px 6px 9px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:7px}.supply.off{background:#fafaf8;color:#9aa3a1}.supply .info{min-width:0}.supply .name{font-size:11px;font-weight:700;display:block}.supply .detail{font:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.toggle{border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700;color:#fff;background:var(--teal);flex:none}.newspaper .toggle{background:var(--amber)}.cook .toggle{background:#a3477b}.maid .toggle{background:#5064b7}.off .toggle{background:#e6e9e4;color:#697372}.empty{height:63px;display:grid;place-items:center;color:#a5aeaa;font-size:13px}.summary{border-top:1px solid var(--line);background:#fcfcf8;padding:14px}.sum.hidden{display:none}.sum small{display:block;color:var(--muted);margin-bottom:5px}.sum b{font:600 21px Fraunces,serif}.sum em{font-style:normal;color:var(--teal);font:11px DM Mono,monospace}.sum.total{background:linear-gradient(120deg,#e1f5ee,#f4fbf8);border:1px solid #bde5d9;border-radius:15px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}.sum.total small{font-weight:700;color:#30655e;margin:0 0 3px}.sum.total b{color:var(--teal);font:700 30px Fraunces,serif}.sum.total em{color:#4b7770}.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.breakdown .sum{padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff}.breakdown .sum small{font-size:11px;margin-bottom:3px}.breakdown .sum b{font-size:18px}.breakdown .sum em{display:block;margin-top:3px;font-size:10px}.note{margin:15px 3px;color:var(--muted);font-size:12px;line-height:1.5}.note kbd{background:#e6e9e4;border-radius:4px;padding:2px 4px;font:11px DM Mono,monospace;color:#4d5c5d}.site-footer{margin:22px 3px 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.footer-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.footer-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;transition:border-color .2s,color .2s}.footer-link:hover{border-color:var(--teal);color:var(--teal)}
+    .theme-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:17px}.theme-toggle:hover{border-color:var(--teal);color:var(--teal)}.top-actions{display:flex;align-items:center;gap:12px}.today{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}.service input[type=number],.month-nav button,.breakdown .sum,.supply{background:var(--card)}.service.inactive,.supply.off{background:var(--subtle)}.day:hover{background:var(--subtle)}.day.today{background:var(--teal-pale)}.summary{background:var(--subtle)}.sum.total{background:linear-gradient(120deg,var(--total-a),var(--total-b));border-color:var(--teal-pale)}body.dark-mode .cook .symbol{background:#503549}body.dark-mode .maid .symbol{background:#303c69}body.dark-mode .logo{color:var(--paper)}body.dark-mode .track-label .switch:after{background:#eaf3f1}.supply-actions{display:flex;gap:4px;align-items:center;flex-shrink:0}.edit-milk{width:27px;height:27px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--teal);font-size:14px;line-height:1}.edit-milk:hover{border-color:var(--teal);background:var(--teal-pale)}.editor-backdrop{position:fixed;inset:0;z-index:10;background:#10232688;display:grid;place-items:center;padding:20px}.editor-backdrop[hidden]{display:none}.milk-editor{width:min(360px,100%);border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:21px}.milk-editor h2{font:600 21px Fraunces,serif;margin:0 0 4px}.milk-editor p{color:var(--muted);font-size:12px;margin:0 0 17px}.milk-editor label{display:block;color:var(--muted);font:10px DM Mono,monospace;text-transform:uppercase}.milk-editor input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif}.editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.editor-actions button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);color:var(--ink);font-weight:600}.editor-actions .save-milk{background:var(--teal);border-color:var(--teal);color:#fff}.days{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.day{min-width:calc(82px + var(--cols) * 170px);grid-template-columns:82px repeat(var(--cols),minmax(170px,1fr));scroll-snap-align:start}
+    
+    @media(max-width:650px){
+      .app{padding:18px 12px 44px}
+      .top{flex-direction:column;align-items:flex-start;gap:12px}
+      .top-actions{width:100%;justify-content:space-between;align-items:center}
+      .today{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .hero{padding:19px;display:block}.hero h2{font-size:21px}.month-nav{margin-top:17px;justify-content:space-between}.month-nav span{flex:1}.setup{grid-template-columns:1fr;gap:9px;margin:14px 0}.service{padding:14px}.ledger-head{padding:16px}.legend{display:none}.day{min-width:100%;width:max-content;grid-template-columns:54px repeat(var(--cols),130px);gap:6px;padding:8px 3px}.date{font-size:10px}.date b{font-size:13px}.supply{padding:5px;min-height:50px;align-items:stretch;flex-direction:column}.supply .detail{font-size:10px}.supply-actions{width:100%}.toggle{padding:5px;flex:1;min-width:0}.edit-milk{flex:none}.summary{padding:10px}.sum.total{padding:15px}.sum.total b{font-size:27px}.breakdown{grid-template-columns:1fr 1fr}.sum b{font-size:18px}}
   </style>
 </head>
 <body>
@@ -57,9 +66,11 @@
   <header class="top">
     <div class="brand"><div class="logo">⌂</div><div><div class="eyebrow">Daily supplies</div><h1>Home Ledger</h1></div></div>
     <div class="top-actions">
-      <div class="today" id="today"></div>
-      <button id="langToggle" class="theme-toggle" type="button" aria-label="Switch Language" title="Switch language" style="font-size:13px; font-weight:700;">अ/A</button>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button>
+      <div id="today" class="today"></div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <button id="langToggle" class="theme-toggle" type="button" aria-label="Switch Language" title="Switch language" style="font-size:13px; font-weight:700;">अ/A</button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button>
+      </div>
     </div>
   </header>
   <section class="hero month-only"><div class="month-nav"><button id="prev" aria-label="Previous month">‹</button><span id="month"></span><button id="next" aria-label="Next month">›</button></div></section>
@@ -87,7 +98,6 @@
   </section>
   <p class="note" id="noteTip">Tip: Use <kbd>No delivery or Absent</kbd> only for missed days — your totals update instantly and stay saved in this browser.</p>
   <footer class="site-footer">
-    <!-- Made in India Badge (Replaces 'More from us') -->
     <div id="madeInIndia" style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muted); font-size: 13px;">
       <span style="font-size: 18px; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.15));">🇮🇳</span> 
       <span id="madeInIndiaText">Proudly Made in India</span>
@@ -144,6 +154,7 @@
       emptyMonthNotStarted: "This month has not started yet.",
       noDelivery: "No delivery",
       absent: "Absent",
+      delivered: "Delivered",
       present: "Present",
       restore: "Restore",
       custom: "custom",
@@ -155,7 +166,7 @@
       cook: "Cook",
       maid: "Maid",
       total: "Total",
-      delivered: "delivered",
+      deliveredMeta: "delivered",
       worked: "worked",
       absentMeta: "absent",
       dayRateMeta: "/day",
@@ -163,7 +174,6 @@
       ourApps: "🪔 Our Apps",
       contactUs: "✉️ Contact Us",
       madeInIndia: "Proudly Made in India",
-      todayText: "Today",
       editTitle: "Edit milk quantity",
       litersLabel: "Liters",
       cancel: "Cancel",
@@ -195,6 +205,7 @@
       emptyMonthNotStarted: "यह महीना अभी शुरू नहीं हुआ है।",
       noDelivery: "कोई वितरण नहीं",
       absent: "अनुपस्थित",
+      delivered: "वितरित",
       present: "उपस्थित",
       restore: "पुनर्स्थापित करें",
       custom: "कस्टम",
@@ -206,7 +217,7 @@
       cook: "रसोइया",
       maid: "नौकरानी",
       total: "कुल योग",
-      delivered: "वितरित",
+      deliveredMeta: "वितरित",
       worked: "काम किया",
       absentMeta: "अनुपस्थित",
       dayRateMeta: "/दिन",
@@ -214,7 +225,6 @@
       ourApps: "🪔 हमारे ऐप्स",
       contactUs: "✉️ संपर्क करें",
       madeInIndia: "भारत में गर्व से निर्मित",
-      todayText: "आज",
       editTitle: "दूध की मात्रा बदलें",
       litersLabel: "लीटर",
       cancel: "रद्द करें",
@@ -232,6 +242,11 @@
   function dateText(d){
     const locale = currentLang === 'hi' ? 'hi-IN' : 'en-US';
     return new Date(cursor.getFullYear(),cursor.getMonth(),d).toLocaleDateString(locale,{weekday:'short',month:'short',day:'numeric'});
+  }
+
+  function updateTodayHeader(){
+    const locale = currentLang === 'hi' ? 'hi-IN' : 'en-US';
+    $('#today').textContent = now.toLocaleDateString(locale,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   }
 
   function toggle(d,type){const data=store[key()]||{};data[d]=data[d]||{};data[d][type]=!data[d][type];store[key()]=data;save();render()}
@@ -253,7 +268,6 @@
     document.querySelector('.maid h3').textContent = t.maidTitle;
     document.querySelector('.maid p').textContent = t.maidDesc;
     
-    // Field Input Labels
     $('#labelMilkQty').childNodes[0].nodeValue = t.litersPerDay + ' ';
     $('#labelMilkRate').childNodes[0].nodeValue = t.ratePerLiter + ' ';
     $('#labelNewsRate').childNodes[0].nodeValue = t.ratePerDay + ' ';
@@ -264,10 +278,8 @@
 
     document.querySelector('.ledger-head h2').textContent = t.logTitle;
     
-    // Legend
     $('#legend').innerHTML = `<span><i class="dot milk-dot"></i>${t.legendMilk}</span><span><i class="dot news-dot"></i>${t.legendNews}</span><span><i class="dot cook-dot"></i>${t.legendCook}</span><span><i class="dot maid-dot"></i>${t.legendMaid}</span><span><i class="dot off-dot"></i>${t.legendOff}</span>`;
 
-    // Summary Labels
     $('#sumLabelMilk').textContent = t.milkThisMonth;
     $('#sumLabelNews').textContent = t.newspaper;
     $('#sumLabelCook').textContent = t.cook;
@@ -276,20 +288,16 @@
 
     $('#noteTip').innerHTML = t.tip;
 
-    // Footer
     $('#linkApps').textContent = t.ourApps;
     $('#linkContact').textContent = t.contactUs;
     $('#madeInIndiaText').textContent = t.madeInIndia;
 
-    // Today Date Header
-    const locale = lang === 'hi' ? 'hi-IN' : 'en-US';
-    $('#today').innerHTML = `<strong>${now.toLocaleDateString(locale,{weekday:'long',month:'long',day:'numeric'})}</strong>${t.todayText}`;
-
-    // Editor Modal
     $('#milkEditorTitle').textContent = t.editTitle;
     $('#milkEditorLabel').childNodes[0].nodeValue = t.litersLabel;
     $('#cancelMilkEdit').textContent = t.cancel;
     $('#saveMilkEdit').textContent = t.saveQty;
+
+    updateTodayHeader();
   }
 
   function render(){
@@ -342,10 +350,10 @@
     const total=milk+newspaper+cook+maid;
 
     $('#milkTotal').textContent=`₹${Math.round(milk)}`;
-    $('#milkMeta').textContent=`${milkDays} ${t.delivered} · ${milkLiters.toFixed(1)} ${t.litersLabel[0]||'L'}`;
+    $('#milkMeta').textContent=`${milkDays} ${t.deliveredMeta} · ${milkLiters.toFixed(1)} ${t.litersLabel[0]||'L'}`;
     
     $('#newsTotal').textContent=`₹${Math.round(newspaper)}`;
-    $('#newsMeta').textContent=`${newsDays} ${t.delivered} · ₹${s.newsRate}${t.dayRateMeta}`;
+    $('#newsMeta').textContent=`${newsDays} ${t.deliveredMeta} · ₹${s.newsRate}${t.dayRateMeta}`;
     
     $('#cookTotal').textContent=`₹${Math.round(cook)}`;
     $('#cookMeta').textContent=`${cookDays} ${t.worked} · ${missedCook} ${t.absentMeta}`;
@@ -366,8 +374,9 @@
     }[type];
 
     const edit=type==='milk'?`<button class="edit-milk" type="button" title="${t.editTitle}" aria-label="${t.editTitle}" data-edit-milk="${day}">✎</button>`:'';
-    const statusText = off ? (type==='milk'||type==='news' ? t.noDelivery : t.absent) : detail;
-    const btnText = off ? t.restore : t.present;
+    const isDelivery = type === 'milk' || type === 'news';
+    const statusText = off ? (isDelivery ? t.noDelivery : t.absent) : detail;
+    const btnText = off ? t.restore : (isDelivery ? t.delivered : t.present);
 
     return `<div class="supply ${type==='news'?'newspaper':type} ${off?'off':''}"><div class="info"><span class="name">${title}</span><span class="detail">${statusText}</span></div><div class="supply-actions">${edit}<button class="toggle" onclick="toggle(${day},'${type}')">${btnText}</button></div></div>`;
   }
